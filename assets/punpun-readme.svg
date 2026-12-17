@@ -1,0 +1,412 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="agumusfu Oyasumi Punpun Animated GitHub Telemetry HUD">
+  <title>agumusfu — Oyasumi Punpun Terminal HUD</title>
+  <defs>
+    <pattern id="manga-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.6" fill="#ffffff" opacity="0.08"/>
+    </pattern>
+
+    <linearGradient id="scanline-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+    </linearGradient>
+
+    <clipPath id="inner-clip">
+      <rect x="2" y="33" width="956" height="452" rx="4"/>
+    </clipPath>
+
+    <clipPath id="left-panel-clip">
+      <rect x="20" y="70" width="360" height="406" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <style><![CDATA[
+    .mono, text {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+    }
+    .chrome-title {
+      font-size: 11px;
+      fill: #b1bac4;
+      letter-spacing: 0.4px;
+    }
+    .chrome-right {
+      font-size: 10px;
+      fill: #8b949e;
+      letter-spacing: 0.3px;
+    }
+    .live-dot {
+      fill: #ffffff;
+      animation: live-pulse 2.6s ease-in-out infinite;
+    }
+    .panel-meta {
+      font-size: 9.5px;
+      fill: #8b949e;
+      letter-spacing: 0.5px;
+    }
+    .panel-meta-dim {
+      font-size: 9.5px;
+      fill: #484f58;
+      letter-spacing: 0.4px;
+    }
+    .punpun-braille {
+      font-family: 'Segoe UI Symbol', 'Apple Braille', 'Noto Sans Symbols 2', 'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+      font-size: 10.6px;
+      fill: #e6edf3;
+      letter-spacing: 0px;
+    }
+    .punpun-ascii {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+      font-size: 10px;
+      fill: #e6edf3;
+      letter-spacing: 0.2px;
+    }
+    .prompt-cmd {
+      font-size: 11px;
+      fill: #8b949e;
+    }
+    .handle-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      fill: #ffffff;
+      letter-spacing: 0.4px;
+    }
+    .sec-badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      fill: #e6edf3;
+      letter-spacing: 0.8px;
+    }
+    .tagline {
+      font-size: 10.5px;
+      fill: #8b949e;
+    }
+    .metric-label {
+      font-size: 8.5px;
+      fill: #8b949e;
+      letter-spacing: 0.6px;
+    }
+    .metric-value {
+      font-size: 12px;
+      font-weight: 700;
+      fill: #e6edf3;
+    }
+    .chart-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      fill: #e6edf3;
+      letter-spacing: 0.5px;
+    }
+    .chart-meta {
+      font-size: 9px;
+      fill: #8b949e;
+    }
+    .spark-unicode {
+      font-size: 9.5px;
+      fill: #b1bac4;
+    }
+    .section-heading {
+      font-size: 10px;
+      font-weight: 600;
+      fill: #8b949e;
+      letter-spacing: 0.6px;
+    }
+    .lang-row {
+      font-size: 11px;
+      fill: #e6edf3;
+    }
+    .lang-bytes {
+      font-size: 9.5px;
+      fill: #8b949e;
+    }
+    .sec-note {
+      font-size: 10px;
+      fill: #8b949e;
+    }
+    .muted-mono {
+      font-size: 10.5px;
+      fill: #8b949e;
+    }
+    .repo-name {
+      font-size: 11px;
+      fill: #e6edf3;
+    }
+    .repo-lang {
+      font-size: 10px;
+      fill: #8b949e;
+    }
+    .repo-stars {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: #b1bac4;
+    }
+    .footer-quote {
+      font-size: 10.5px;
+      fill: #8b949e;
+      font-style: italic;
+    }
+    .footer-sync {
+      font-size: 9.5px;
+      fill: #8b949e;
+      letter-spacing: 0.4px;
+    }
+    .particle {
+      fill: #e6edf3;
+      animation-name: rain-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .cursor {
+      fill: #ffffff;
+      animation: blink 1.05s steps(1, end) infinite;
+    }
+    .crt-scanline {
+      animation: scanline-sweep 7.5s ease-in-out infinite;
+    }
+    .punpun-glitch {
+      animation: manga-glitch 8s steps(1, end) infinite;
+    }
+    .header-glitch {
+      animation: text-flicker 7s linear infinite;
+    }
+
+    /* Staggered terminal boot-up reveal (opacity-only prevents Chromium SVG tile clipping) */
+    .boot-1 { animation: boot-in 0.36s ease-out 0.04s backwards; }
+    .boot-2 { animation: boot-in 0.36s ease-out 0.12s backwards; }
+    .boot-3 { animation: boot-in 0.36s ease-out 0.20s backwards; }
+    .boot-4 { animation: boot-in 0.36s ease-out 0.28s backwards; }
+    .boot-5 { animation: boot-in 0.36s ease-out 0.36s backwards; }
+    .boot-6 { animation: boot-in 0.36s ease-out 0.44s backwards; }
+    .boot-7 { animation: boot-in 0.36s ease-out 0.52s backwards; }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes live-pulse {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.25; }
+    }
+
+    @keyframes rain-fall {
+      0% { transform: translateY(0px); opacity: 0; }
+      12% { opacity: 0.34; }
+      85% { opacity: 0.26; }
+      100% { transform: translateY(485px); opacity: 0; }
+    }
+
+    @keyframes scanline-sweep {
+      0%, 10% { transform: translateY(-40px); opacity: 0; }
+      20% { opacity: 0.95; }
+      82% { opacity: 0.85; }
+      95%, 100% { transform: translateY(430px); opacity: 0; }
+    }
+
+    @keyframes manga-glitch {
+      0%, 91%, 100% { transform: translate(0px, 0px); opacity: 1; }
+      92% { transform: translate(1.8px, 0px); opacity: 0.82; }
+      93.5% { transform: translate(-1.4px, 0.5px); opacity: 0.94; }
+      95% { transform: translate(0.8px, -0.4px); opacity: 0.78; }
+      96.5% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    @keyframes text-flicker {
+      0%, 94%, 100% { opacity: 1; }
+      95% { opacity: 0.55; }
+      96% { opacity: 1; }
+      97.5% { opacity: 0.72; }
+      98.5% { opacity: 1; }
+    }
+
+    @keyframes boot-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .particle, .crt-scanline, .punpun-glitch, .header-glitch, .live-dot {
+        animation: none;
+      }
+      .boot-1, .boot-2, .boot-3, .boot-4, .boot-5, .boot-6, .boot-7 {
+        opacity: 1;
+        animation: none;
+      }
+    }
+  ]]></style>
+
+  <!-- Outer GitHub Dark Mode Frame -->
+  <rect x="0.5" y="0.5" width="959" height="519" rx="8"
+        fill="#0d1117" stroke="#262c36" stroke-width="1"/>
+
+  <!-- Top Terminal Chrome Bar -->
+  <g>
+    <circle cx="22" cy="17" r="3.5" fill="none" stroke="#8b949e" stroke-width="1"/>
+    <circle cx="36" cy="17" r="3.5" fill="none" stroke="#8b949e" stroke-width="1"/>
+    <circle cx="50" cy="17" r="3.5" fill="#8b949e"/>
+    <text x="66" y="21" class="chrome-title" xml:space="preserve">tty0 // oyasumi-punpun :: agumusfu@sec-term</text>
+    <text x="940" y="21" text-anchor="end" class="chrome-right" xml:space="preserve">SEC-HUD // <tspan class="live-dot">●</tspan> SYNCED</text>
+    <line x1="1" y1="33" x2="959" y2="33" stroke="#262c36" stroke-width="1"/>
+  </g>
+
+  <!-- Atmospheric Monochrome Rain / Dust Layer -->
+  <g clip-path="url(#inner-clip)" aria-hidden="true">
+    <text x="42" y="-10" font-size="12.0" opacity="0.34" class="particle" style="animation-duration:9.5s;animation-delay:-2.1s">·</text>
+    <text x="78" y="-20" font-size="13.0" opacity="0.28" class="particle" style="animation-duration:11.2s;animation-delay:-6.4s">.</text>
+    <text x="112" y="-15" font-size="11.0" opacity="0.30" class="particle" style="animation-duration:8.4s;animation-delay:-1.2s">·</text>
+    <text x="148" y="-25" font-size="10.0" opacity="0.22" class="particle" style="animation-duration:13.5s;animation-delay:-8.7s">*</text>
+    <text x="186" y="-12" font-size="12.0" opacity="0.32" class="particle" style="animation-duration:10.1s;animation-delay:-4.5s">·</text>
+    <text x="226" y="-18" font-size="13.0" opacity="0.26" class="particle" style="animation-duration:9.0s;animation-delay:-7.2s">.</text>
+    <text x="264" y="-10" font-size="10.0" opacity="0.18" class="particle" style="animation-duration:14.2s;animation-delay:-3.6s">+</text>
+    <text x="302" y="-22" font-size="12.0" opacity="0.34" class="particle" style="animation-duration:8.8s;animation-delay:-5.9s">·</text>
+    <text x="342" y="-14" font-size="13.0" opacity="0.28" class="particle" style="animation-duration:11.8s;animation-delay:-0.8s">.</text>
+    <text x="366" y="-16" font-size="11.0" opacity="0.24" class="particle" style="animation-duration:10.4s;animation-delay:-9.1s">·</text>
+    <text x="438" y="-20" font-size="11.0" opacity="0.18" class="particle" style="animation-duration:12.6s;animation-delay:-4.0s">·</text>
+    <text x="512" y="-15" font-size="12.0" opacity="0.16" class="particle" style="animation-duration:14.0s;animation-delay:-9.8s">.</text>
+    <text x="594" y="-18" font-size="10.0" opacity="0.14" class="particle" style="animation-duration:15.5s;animation-delay:-2.5s">*</text>
+    <text x="672" y="-12" font-size="11.0" opacity="0.18" class="particle" style="animation-duration:11.9s;animation-delay:-6.2s">·</text>
+    <text x="748" y="-24" font-size="10.0" opacity="0.14" class="particle" style="animation-duration:16.0s;animation-delay:-11.4s">+</text>
+    <text x="828" y="-14" font-size="11.0" opacity="0.18" class="particle" style="animation-duration:12.4s;animation-delay:-3.3s">·</text>
+    <text x="898" y="-18" font-size="12.0" opacity="0.16" class="particle" style="animation-duration:13.2s;animation-delay:-7.8s">.</text>
+    <text x="932" y="-10" font-size="11.0" opacity="0.20" class="particle" style="animation-duration:10.8s;animation-delay:-1.9s">·</text>
+  </g>
+
+  <!-- LEFT COLUMN: OYASUMI PUNPUN MANGA PANEL -->
+  <g class="boot-1">
+    <rect x="18" y="44" width="364" height="434" rx="4"
+          fill="#0a0c10" stroke="#262c36" stroke-width="1"/>
+    <!-- Subtle halftone texture inside manga panel -->
+    <rect x="19" y="45" width="362" height="432" rx="3"
+          fill="url(#manga-dots)" opacity="0.55"/>
+
+    <!-- Manga corner ticks -->
+    <path d="M18,54 L18,44 L28,44
+             M372,44 L382,44 L382,54
+             M18,468 L18,478 L28,478
+             M372,478 L382,478 L382,468"
+          fill="none" stroke="#8b949e" stroke-width="1.2"/>
+
+    <!-- Panel header strip -->
+    <text x="30" y="62" class="panel-meta" xml:space="preserve">PANEL 01 // PUNPUN_UMBRELLA.INK</text>
+    <text x="370" y="62" text-anchor="end" class="panel-meta-dim" xml:space="preserve">[BRAILLE-2x4]</text>
+    <line x1="28" y1="69" x2="372" y2="69"
+          stroke="#1c2128" stroke-width="1"/>
+
+    <!-- Clipped Punpun ASCII/Braille art + subtle glitch & CRT scanline sweep -->
+    <g clip-path="url(#left-panel-clip)">
+      <g class="punpun-glitch">
+      <text x="200.0" y="87.0" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="98.2" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣤⣤⣿⣧⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="109.5" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⢤⣶⣿⣿⣿⠏⠀⠀⠘⣿⣿⣿⣶⡦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="120.7" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⢋⣵⣿⣿⣿⡿⠁⠀⠀⠀⠀⠸⣿⣿⣿⣿⣮⠙⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="131.9" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠁⢠⣾⣿⣿⣿⡿⠁⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣿⣷⡀⠙⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="143.2" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⡰⠁⠀⣰⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣷⠀⠈⢣⡀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="154.4" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⡸⠁⠀⢠⣿⣿⣿⣿⣿⣿⣠⣤⣤⣤⣤⣄⣀⣀⢸⣿⣿⣿⣿⣿⣿⡇⠀⠀⢳⡀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="165.6" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⢰⢃⣠⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⢣⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="176.9" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⢺⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⣄⣘⡆⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="188.1" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠉⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="199.4" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠻⠿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠃⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="210.6" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⢹⡟⠛⠛⠛⠛⠛⠛⠉⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="221.8" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⢀⡤⠶⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="233.1" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⢀⡞⠀⣶⠀⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="244.3" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⢾⡷⣏⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="255.5" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠘⡆⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="266.8" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⣿⠀⠀⠀⠈⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="278.0" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⢸⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="289.2" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠃⠀⢸⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="300.5" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⡇⠀⢸⠀⠀⠀⠀⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="311.7" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡇⠀⢸⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="322.9" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣇⠀⢸⠀⠀⠀⠀⠘⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="334.2" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⡄⣾⡀⠀⠀⠀⠀⢳⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="345.4" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⡇⠀⠀⠀⠀⠸⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="356.6" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠃⣇⣀⣤⣶⣶⣶⡷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="367.9" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠛⠻⡿⣿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="379.1" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠸⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="390.4" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡆⢻⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="401.6" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⠈⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="412.8" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣇⠘⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="424.1" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡄⠘⢷⡀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="435.3" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⡄⠈⢿⣦⣄⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="446.5" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣦⣤⠙⠟⠀⠀⠀⠀⠀⠀</text>
+      <text x="200.0" y="457.8" text-anchor="middle" class="punpun-braille" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀</text>
+      </g>
+      <rect x="18" y="70" width="364" height="30"
+            fill="url(#scanline-grad)" class="crt-scanline"/>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: CYBERSECURITY TERMINAL TELEMETRY HUD -->
+  <g>
+    <rect x="398" y="44" width="544" height="434" rx="4"
+          fill="#0a0c10" stroke="#262c36" stroke-width="1"/>
+
+    <!-- Section 1: Terminal Boot & Identity Header -->
+    <g class="boot-2">
+      <text x="416" y="66" class="prompt-cmd" xml:space="preserve">$ whoami --sec-telemetry <tspan class="cursor">█</tspan></text>
+      <text x="416" y="87" class="handle-title header-glitch" xml:space="preserve">agumusfu@sec-term</text>
+      <rect x="802" y="73" width="122" height="18" rx="2" fill="#11151c" stroke="#30363d" stroke-width="1"/>
+      <text x="863" y="85" text-anchor="middle" class="sec-badge" xml:space="preserve">CYBERSEC · DEV</text>
+      <text x="416" y="105" class="tagline" xml:space="preserve">cybersecurity // offensive-defensive · automation · code</text>
+      <line x1="416" y1="115" x2="924" y2="115" stroke="#21262d" stroke-width="1"/>
+    </g>
+
+    <!-- Section 2: Core Metrics 3x2 Grid -->
+    <g class="boot-3">
+      <rect x="416" y="124" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="425" y="136" class="metric-label" xml:space="preserve">STARS</text><text x="425" y="151" class="metric-value" xml:space="preserve">★ 0</text>
+      <rect x="588" y="124" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="597" y="136" class="metric-label" xml:space="preserve">PUBLIC REPOS</text><text x="597" y="151" class="metric-value" xml:space="preserve">15</text>
+      <rect x="760" y="124" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="769" y="136" class="metric-label" xml:space="preserve">FOLLOWERS</text><text x="769" y="151" class="metric-value" xml:space="preserve">0</text>
+      <rect x="416" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="425" y="176" class="metric-label" xml:space="preserve">COMMITS (YR/ALL)</text><text x="425" y="191" class="metric-value" xml:space="preserve">177 / 177</text>
+      <rect x="588" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="597" y="176" class="metric-label" xml:space="preserve">STREAK (CUR/MAX)</text><text x="597" y="191" class="metric-value" xml:space="preserve">4d / 27d</text>
+      <rect x="760" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="769" y="176" class="metric-label" xml:space="preserve">PULSE (30D/LAST)</text><text x="769" y="191" class="metric-value" xml:space="preserve">106 · 16m ago</text>
+    </g>
+
+    <!-- Section 3: Star History & 30D Activity Pulse -->
+    <g class="boot-4">
+      <rect x="416" y="208" width="508" height="72" rx="3"
+            fill="#0e1218" stroke="#21262d" stroke-width="1"/>
+      <line x1="676" y1="216" x2="676" y2="272" stroke="#1c2128" stroke-width="1"/>
+
+      <!-- Left: Star History -->
+      <text x="428" y="222" class="chart-title" xml:space="preserve">STAR_HISTORY</text>
+      <text x="662" y="222" text-anchor="end" class="chart-meta" xml:space="preserve">2025-12..2026-12</text>
+      <line x1="428.0" y1="231.0" x2="662.0" y2="231.0" stroke="#1c2128" stroke-width="1" stroke-dasharray="2,3"/><line x1="428.0" y1="244.5" x2="662.0" y2="244.5" stroke="#1c2128" stroke-width="1" stroke-dasharray="2,3"/><line x1="428.0" y1="258.0" x2="662.0" y2="258.0" stroke="#262c36" stroke-width="1"/><line x1="428.0" y1="257.0" x2="662.0" y2="257.0" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4,2"/><circle cx="662.0" cy="257.0" r="2.2" fill="#e6edf3"/>
+      <text x="428" y="272" class="spark-unicode" xml:space="preserve">[▁▁▁▁▁▁▁▁▁▁▁▁]</text>
+      <text x="662" y="272" text-anchor="end" class="chart-meta" xml:space="preserve">awaiting first ★</text>
+
+      <!-- Right: 30D Activity Pulse -->
+      <text x="690" y="222" class="chart-title" xml:space="preserve">ACTIVITY_PULSE (30D)</text>
+      <text x="912" y="222" text-anchor="end" class="chart-meta" xml:space="preserve">106 commits</text>
+      <line x1="690.0" y1="258.0" x2="912.0" y2="258.0" stroke="#262c36" stroke-width="1"/><rect x="690.0" y="250.9" width="13.1" height="7.1" rx="1" fill="#8b949e"/><rect x="706.1" y="254.4" width="13.1" height="3.6" rx="1" fill="#8b949e"/><rect x="722.1" y="247.3" width="13.1" height="10.7" rx="1" fill="#8b949e"/><rect x="738.2" y="247.3" width="13.1" height="10.7" rx="1" fill="#8b949e"/><rect x="754.3" y="247.3" width="13.1" height="10.7" rx="1" fill="#8b949e"/><rect x="770.4" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="786.4" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="802.5" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="818.6" y="233.0" width="13.1" height="25.0" rx="1" fill="#e6edf3"/><rect x="834.6" y="240.1" width="13.1" height="17.9" rx="1" fill="#e6edf3"/><rect x="850.7" y="247.3" width="13.1" height="10.7" rx="1" fill="#8b949e"/><rect x="866.8" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="882.9" y="254.4" width="13.1" height="3.6" rx="1" fill="#8b949e"/><rect x="898.9" y="236.6" width="13.1" height="21.4" rx="1" fill="#e6edf3"/>
+      <text x="690" y="272" class="spark-unicode" xml:space="preserve">[▃▂▄▄▄▁▁▁█▆▄▁▂▇]</text>
+      <text x="912" y="272" text-anchor="end" class="chart-meta" xml:space="preserve">last: 16m ago</text>
+    </g>
+
+    <!-- Section 4: Top Languages -->
+    <g class="boot-5">
+      <text x="416" y="298" class="section-heading" xml:space="preserve">// TOP_LANGUAGES  [byte weight]</text>
+      <text x="416" y="315" class="lang-row" xml:space="preserve">C#          [████████████████░░]  88.4%</text><text x="924" y="315" text-anchor="end" class="lang-bytes" xml:space="preserve">511.9 KB</text>
+      <text x="416" y="330" class="lang-row" xml:space="preserve">Python      [██░░░░░░░░░░░░░░░░]  11.6%</text><text x="924" y="330" text-anchor="end" class="lang-bytes" xml:space="preserve">67.1 KB</text>
+      <text x="416" y="351" class="sec-note" xml:space="preserve">sec_stack :: appsec · vuln-mgmt · network-sec · python · c#</text>
+    </g>
+
+    <!-- Section 5: Top Pinned / Starred Repos Spotlight -->
+    <g class="boot-6">
+      <line x1="416" y1="384" x2="924" y2="384" stroke="#21262d" stroke-width="1"/>
+      <text x="416" y="399" class="section-heading" xml:space="preserve">// REPO_SPOTLIGHT [pinned / active]</text>
+      <rect x="412" y="406" width="516" height="17" rx="2" fill="#11151c" opacity="0.7"/>
+      <text x="416" y="418" class="repo-name" xml:space="preserve">▸ YMH219-Chatbot</text><text x="852" y="418" text-anchor="end" class="repo-lang" xml:space="preserve">[C#]</text><text x="924" y="418" text-anchor="end" class="repo-stars" xml:space="preserve">★ 0</text>
+      <text x="416" y="438" class="repo-name" xml:space="preserve">▸ SiberVarlikZafiyetYonetim</text><text x="852" y="438" text-anchor="end" class="repo-lang" xml:space="preserve">[C#]</text><text x="924" y="438" text-anchor="end" class="repo-stars" xml:space="preserve">★ 0</text>
+      <rect x="412" y="446" width="516" height="17" rx="2" fill="#11151c" opacity="0.7"/>
+      <text x="416" y="458" class="repo-name" xml:space="preserve">▸ YMH219-Translator</text><text x="852" y="458" text-anchor="end" class="repo-lang" xml:space="preserve">[C#]</text><text x="924" y="458" text-anchor="end" class="repo-stars" xml:space="preserve">★ 0</text>
+    </g>
+  </g>
+
+  <!-- Bottom Existential Manga Footer Bar -->
+  <line x1="1" y1="487" x2="959" y2="487" stroke="#262c36" stroke-width="1"/>
+  <text x="18" y="508" class="footer-quote boot-7" xml:space="preserve">&gt; &quot;Dear God, dear God, tinkle hoy...&quot;</text>
+  <text x="942" y="508" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: 2026-12-17 13:11 UTC  //  SRC: GRAPHQL</text>
+</svg>

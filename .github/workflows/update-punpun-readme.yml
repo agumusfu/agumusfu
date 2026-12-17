@@ -1,0 +1,57 @@
+name: Update Oyasumi Punpun Telemetry HUD
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/punpun-readme.svg"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-punpun-readme
+  cancel-in-progress: true
+
+jobs:
+  update-svg:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate animated Punpun SVG dashboard
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m scripts.generate_svg
+
+      - name: Commit and push updated SVG if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git diff --quiet assets/punpun-readme.svg; then
+            echo "No changes in assets/punpun-readme.svg; skipping commit."
+            exit 0
+          fi
+
+          git add assets/punpun-readme.svg
+          git commit -m "chore(hud): sync punpun telemetry [skip ci]"
+          git push
