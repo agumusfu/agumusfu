@@ -357,11 +357,11 @@
     <!-- Section 2: Core Metrics 3x2 Grid -->
     <g class="boot-3">
       <rect x="416" y="124" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="425" y="136" class="metric-label" xml:space="preserve">STARS</text><text x="425" y="151" class="metric-value" xml:space="preserve">★ 0</text>
-      <rect x="588" y="124" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="597" y="136" class="metric-label" xml:space="preserve">PUBLIC REPOS</text><text x="597" y="151" class="metric-value" xml:space="preserve">15</text>
+      <rect x="588" y="124" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="597" y="136" class="metric-label" xml:space="preserve">PUBLIC REPOS</text><text x="597" y="151" class="metric-value" xml:space="preserve">16</text>
       <rect x="760" y="124" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="769" y="136" class="metric-label" xml:space="preserve">FOLLOWERS</text><text x="769" y="151" class="metric-value" xml:space="preserve">0</text>
-      <rect x="416" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="425" y="176" class="metric-label" xml:space="preserve">COMMITS (YR/ALL)</text><text x="425" y="191" class="metric-value" xml:space="preserve">177 / 177</text>
+      <rect x="416" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="425" y="176" class="metric-label" xml:space="preserve">COMMITS (YR/ALL)</text><text x="425" y="191" class="metric-value" xml:space="preserve">178 / 178</text>
       <rect x="588" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="597" y="176" class="metric-label" xml:space="preserve">STREAK (CUR/MAX)</text><text x="597" y="191" class="metric-value" xml:space="preserve">4d / 27d</text>
-      <rect x="760" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="769" y="176" class="metric-label" xml:space="preserve">PULSE (30D/LAST)</text><text x="769" y="191" class="metric-value" xml:space="preserve">106 · 16m ago</text>
+      <rect x="760" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="769" y="176" class="metric-label" xml:space="preserve">PULSE (30D/LAST)</text><text x="769" y="191" class="metric-value" xml:space="preserve">108 · just now</text>
     </g>
 
     <!-- Section 3: Star History & 30D Activity Pulse -->
@@ -379,17 +379,17 @@
 
       <!-- Right: 30D Activity Pulse -->
       <text x="690" y="222" class="chart-title" xml:space="preserve">ACTIVITY_PULSE (30D)</text>
-      <text x="912" y="222" text-anchor="end" class="chart-meta" xml:space="preserve">106 commits</text>
+      <text x="912" y="222" text-anchor="end" class="chart-meta" xml:space="preserve">108 commits</text>
       <line x1="690.0" y1="258.0" x2="912.0" y2="258.0" stroke="#262c36" stroke-width="1"/><rect x="690.0" y="250.9" width="13.1" height="7.1" rx="1" fill="#8b949e"/><rect x="706.1" y="254.4" width="13.1" height="3.6" rx="1" fill="#8b949e"/><rect x="722.1" y="247.3" width="13.1" height="10.7" rx="1" fill="#8b949e"/><rect x="738.2" y="247.3" width="13.1" height="10.7" rx="1" fill="#8b949e"/><rect x="754.3" y="247.3" width="13.1" height="10.7" rx="1" fill="#8b949e"/><rect x="770.4" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="786.4" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="802.5" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="818.6" y="233.0" width="13.1" height="25.0" rx="1" fill="#e6edf3"/><rect x="834.6" y="240.1" width="13.1" height="17.9" rx="1" fill="#e6edf3"/><rect x="850.7" y="247.3" width="13.1" height="10.7" rx="1" fill="#8b949e"/><rect x="866.8" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="882.9" y="254.4" width="13.1" height="3.6" rx="1" fill="#8b949e"/><rect x="898.9" y="236.6" width="13.1" height="21.4" rx="1" fill="#e6edf3"/>
       <text x="690" y="272" class="spark-unicode" xml:space="preserve">[▃▂▄▄▄▁▁▁█▆▄▁▂▇]</text>
-      <text x="912" y="272" text-anchor="end" class="chart-meta" xml:space="preserve">last: 16m ago</text>
+      <text x="912" y="272" text-anchor="end" class="chart-meta" xml:space="preserve">last: just now</text>
     </g>
 
     <!-- Section 4: Top Languages -->
     <g class="boot-5">
       <text x="416" y="298" class="section-heading" xml:space="preserve">// TOP_LANGUAGES  [byte weight]</text>
-      <text x="416" y="315" class="lang-row" xml:space="preserve">C#          [████████████████░░]  88.4%</text><text x="924" y="315" text-anchor="end" class="lang-bytes" xml:space="preserve">511.9 KB</text>
-      <text x="416" y="330" class="lang-row" xml:space="preserve">Python      [██░░░░░░░░░░░░░░░░]  11.6%</text><text x="924" y="330" text-anchor="end" class="lang-bytes" xml:space="preserve">67.1 KB</text>
+      <text x="416" y="315" class="lang-row" xml:space="preserve">C#          [██████████████░░░░]  79.4%</text><text x="924" y="315" text-anchor="end" class="lang-bytes" xml:space="preserve">511.9 KB</text>
+      <text x="416" y="330" class="lang-row" xml:space="preserve">Python      [████░░░░░░░░░░░░░░]  20.6%</text><text x="924" y="330" text-anchor="end" class="lang-bytes" xml:space="preserve">133.1 KB</text>
       <text x="416" y="351" class="sec-note" xml:space="preserve">sec_stack :: appsec · vuln-mgmt · network-sec · python · c#</text>
     </g>
 
@@ -398,15 +398,15 @@
       <line x1="416" y1="384" x2="924" y2="384" stroke="#21262d" stroke-width="1"/>
       <text x="416" y="399" class="section-heading" xml:space="preserve">// REPO_SPOTLIGHT [pinned / active]</text>
       <rect x="412" y="406" width="516" height="17" rx="2" fill="#11151c" opacity="0.7"/>
-      <text x="416" y="418" class="repo-name" xml:space="preserve">▸ YMH219-Chatbot</text><text x="852" y="418" text-anchor="end" class="repo-lang" xml:space="preserve">[C#]</text><text x="924" y="418" text-anchor="end" class="repo-stars" xml:space="preserve">★ 0</text>
-      <text x="416" y="438" class="repo-name" xml:space="preserve">▸ SiberVarlikZafiyetYonetim</text><text x="852" y="438" text-anchor="end" class="repo-lang" xml:space="preserve">[C#]</text><text x="924" y="438" text-anchor="end" class="repo-stars" xml:space="preserve">★ 0</text>
+      <text x="416" y="418" class="repo-name" xml:space="preserve">▸ agumusfu</text><text x="852" y="418" text-anchor="end" class="repo-lang" xml:space="preserve">[Python]</text><text x="924" y="418" text-anchor="end" class="repo-stars" xml:space="preserve">★ 0</text>
+      <text x="416" y="438" class="repo-name" xml:space="preserve">▸ YMH219-Chatbot</text><text x="852" y="438" text-anchor="end" class="repo-lang" xml:space="preserve">[C#]</text><text x="924" y="438" text-anchor="end" class="repo-stars" xml:space="preserve">★ 0</text>
       <rect x="412" y="446" width="516" height="17" rx="2" fill="#11151c" opacity="0.7"/>
-      <text x="416" y="458" class="repo-name" xml:space="preserve">▸ YMH219-Translator</text><text x="852" y="458" text-anchor="end" class="repo-lang" xml:space="preserve">[C#]</text><text x="924" y="458" text-anchor="end" class="repo-stars" xml:space="preserve">★ 0</text>
+      <text x="416" y="458" class="repo-name" xml:space="preserve">▸ SiberVarlikZafiyetYonetim</text><text x="852" y="458" text-anchor="end" class="repo-lang" xml:space="preserve">[C#]</text><text x="924" y="458" text-anchor="end" class="repo-stars" xml:space="preserve">★ 0</text>
     </g>
   </g>
 
   <!-- Bottom Existential Manga Footer Bar -->
   <line x1="1" y1="487" x2="959" y2="487" stroke="#262c36" stroke-width="1"/>
   <text x="18" y="508" class="footer-quote boot-7" xml:space="preserve">&gt; &quot;Dear God, dear God, tinkle hoy...&quot;</text>
-  <text x="942" y="508" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: 2026-12-17 13:11 UTC  //  SRC: GRAPHQL</text>
+  <text x="942" y="508" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: 2026-12-17 13:12 UTC  //  SRC: GRAPHQL</text>
 </svg>
