@@ -361,7 +361,7 @@
       <rect x="760" y="124" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="769" y="136" class="metric-label" xml:space="preserve">FOLLOWERS</text><text x="769" y="151" class="metric-value" xml:space="preserve">0</text>
       <rect x="416" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="425" y="176" class="metric-label" xml:space="preserve">COMMITS (YR/ALL)</text><text x="425" y="191" class="metric-value" xml:space="preserve">194 / 194</text>
       <rect x="588" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="597" y="176" class="metric-label" xml:space="preserve">STREAK (CUR/MAX)</text><text x="597" y="191" class="metric-value" xml:space="preserve">1d / 27d</text>
-      <rect x="760" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="769" y="176" class="metric-label" xml:space="preserve">PULSE (30D/LAST)</text><text x="769" y="191" class="metric-value" xml:space="preserve">107 · 9h ago</text>
+      <rect x="760" y="164" width="164" height="34" rx="3" fill="#11151c" stroke="#21262d" stroke-width="1"/><text x="769" y="176" class="metric-label" xml:space="preserve">PULSE (30D/LAST)</text><text x="769" y="191" class="metric-value" xml:space="preserve">100 · 6h ago</text>
     </g>
 
     <!-- Section 3: Star History & 30D Activity Pulse -->
@@ -379,10 +379,10 @@
 
       <!-- Right: 30D Activity Pulse -->
       <text x="690" y="222" class="chart-title" xml:space="preserve">ACTIVITY_PULSE (30D)</text>
-      <text x="912" y="222" text-anchor="end" class="chart-meta" xml:space="preserve">107 commits</text>
-      <line x1="690.0" y1="258.0" x2="912.0" y2="258.0" stroke="#262c36" stroke-width="1"/><rect x="690.0" y="250.9" width="13.1" height="7.1" rx="1" fill="#8b949e"/><rect x="706.1" y="250.9" width="13.1" height="7.1" rx="1" fill="#8b949e"/><rect x="722.1" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="738.2" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="754.3" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="770.4" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="786.4" y="233.0" width="13.1" height="25.0" rx="1" fill="#e6edf3"/><rect x="802.5" y="250.9" width="13.1" height="7.1" rx="1" fill="#8b949e"/><rect x="818.6" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="834.6" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="850.7" y="254.4" width="13.1" height="3.6" rx="1" fill="#8b949e"/><rect x="866.8" y="243.7" width="13.1" height="14.3" rx="1" fill="#e6edf3"/><rect x="882.9" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="898.9" y="254.4" width="13.1" height="3.6" rx="1" fill="#8b949e"/>
-      <text x="690" y="272" class="spark-unicode" xml:space="preserve">[▃▃▁▁▁▁█▃▁▁▂▅▁▂]</text>
-      <text x="912" y="272" text-anchor="end" class="chart-meta" xml:space="preserve">last: 9h ago</text>
+      <text x="912" y="222" text-anchor="end" class="chart-meta" xml:space="preserve">100 commits</text>
+      <line x1="690.0" y1="258.0" x2="912.0" y2="258.0" stroke="#262c36" stroke-width="1"/><rect x="690.0" y="243.7" width="13.1" height="14.3" rx="1" fill="#e6edf3"/><rect x="706.1" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="722.1" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="738.2" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="754.3" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="770.4" y="233.0" width="13.1" height="25.0" rx="1" fill="#e6edf3"/><rect x="786.4" y="233.0" width="13.1" height="25.0" rx="1" fill="#e6edf3"/><rect x="802.5" y="250.9" width="13.1" height="7.1" rx="1" fill="#8b949e"/><rect x="818.6" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="834.6" y="250.9" width="13.1" height="7.1" rx="1" fill="#8b949e"/><rect x="850.7" y="240.1" width="13.1" height="17.9" rx="1" fill="#e6edf3"/><rect x="866.8" y="247.3" width="13.1" height="10.7" rx="1" fill="#8b949e"/><rect x="882.9" y="256.0" width="13.1" height="2.0" rx="1" fill="#262c36"/><rect x="898.9" y="250.9" width="13.1" height="7.1" rx="1" fill="#8b949e"/>
+      <text x="690" y="272" class="spark-unicode" xml:space="preserve">[▅▁▁▁▁██▃▁▃▆▄▁▃]</text>
+      <text x="912" y="272" text-anchor="end" class="chart-meta" xml:space="preserve">last: 6h ago</text>
     </g>
 
     <!-- Section 4: Top Languages -->
@@ -409,5 +409,5 @@
   <!-- Bottom Existential Manga Footer Bar -->
   <line x1="1" y1="487" x2="959" y2="487" stroke="#262c36" stroke-width="1"/>
   <text x="18" y="508" class="footer-quote boot-7" xml:space="preserve">&gt; &quot;Dear God, dear God, tinkle hoy...&quot;</text>
-  <text x="942" y="508" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: 2026-12-23 22:38 UTC  //  SRC: GRAPHQL</text>
+  <text x="942" y="508" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: 2026-12-24 05:11 UTC  //  SRC: GRAPHQL</text>
 </svg>
