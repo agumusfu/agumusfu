@@ -56,15 +56,18 @@ _STARS: tuple[tuple[int, int, str, float, float, float, str], ...] = (
     (66, 434, "·", 12.0, 5.8, -2.2, "#8b94ab"),
 )
 
-# Pure ASCII sculpted purple butterfly lines (centered symmetrically around x=0, y=0)
-# Broad upper wings, pinched waist, swallowtail lower wings, delicate antennae
+# Intricate 9-line pure-ASCII sculpted purple butterfly (centered around x=0, y=0)
+# Features antennae, textured wing scales (::), glowing eye-spots (@), thorax, & swallowtail tips
 _BUTTERFLY_ASCII: tuple[tuple[float, str, str], ...] = (
-    (-20.5, "    \\   /    ", "#f5d0fe"),  # antennae
-    (-12.3, " .-. \\ / .-. ", "#f0abfc"),  # upper wing crests
-    (-4.1,  "(   \\ | /   )", "#e879f9"),  # wide upper wings
-    (4.1,   " `-. \\|/ .-' ", "#c084fc"),  # butterfly waist + core
-    (12.3,  "    / | \\    ", "#a855f7"),  # lower wing inner curves
-    (20.5,  "   (_/ \\_)   ", "#9333ea"),  # lower swallowtail wings
+    (-30.0, "     \\       /     ", "#fae8ff"),  # delicate antennae
+    (-22.5, "   .--\\     /--.   ", "#f5d0fe"),  # upper wing outer rims
+    (-15.0, "  / .::\\   /::. \\  ", "#f0abfc"),  # forewing scales
+    (-7.5,  " | :(@) \\ / (@): | ", "#e879f9"),  # wide forewings + glowing eye-spots
+    (0.0,   "  \\ `::' V `::' /  ", "#c084fc"),  # inner wing curve + thorax
+    (7.5,   "   `--._/|\\_.--'   ", "#a855f7"),  # pinched waist
+    (15.0,  "     / .'|'. \\     ", "#a855f7"),  # hindwing upper veins
+    (22.5,  "    | :` | ': |    ", "#9333ea"),  # hindwing scales
+    (30.0,  "     \\__/ \\__/     ", "#7e22ce"),  # swallowtail lower tips
 )
 
 
@@ -185,12 +188,24 @@ def _build_activity_bars(
 
 
 def _render_ascii_butterfly() -> str:
-    """Build the glowing, wing-flapping purple ASCII butterfly + trailing violet stardust."""
+    """Build the glowing, detailed 9-line purple ASCII butterfly + trailing violet stardust."""
     lines_svg: list[str] = []
     for dy, raw_line, color in _BUTTERFLY_ASCII:
+        if "(@)" in raw_line:
+            # Highlight the bioluminescent wing eye-spots (@) in radiant pale lilac
+            parts = raw_line.split("(@)")
+            content = (
+                f'{_xml(parts[0])}'
+                f'<tspan fill="#fdf4ff">(@)</tspan>'
+                f'{_xml(parts[1])}'
+                f'<tspan fill="#fdf4ff">(@)</tspan>'
+                f'{_xml(parts[2])}'
+            )
+        else:
+            content = _xml(raw_line)
         lines_svg.append(
             f'          <text x="0" y="{dy:.1f}" text-anchor="middle" '
-            f'fill="{color}" class="butterfly-ascii" xml:space="preserve">{_xml(raw_line)}</text>'
+            f'fill="{color}" class="butterfly-ascii" xml:space="preserve">{content}</text>'
         )
     wings_block = "\n".join(lines_svg)
 
@@ -211,11 +226,11 @@ def _render_ascii_butterfly() -> str:
         )
     trails_svg = "\n".join(trail_nodes)
 
-    return f"""    <!-- PURPLE ASCII-ART BUTTERFLY + LUMINOUS DUST TRAIL ORBITING PUNPUN -->
-    <g class="boot-2" aria-label="Animated purple ASCII butterfly orbiting Punpun">
+    return f"""    <!-- DETAILED PURPLE ASCII-ART BUTTERFLY + LUMINOUS DUST TRAIL ORBITING PUNPUN -->
+    <g class="boot-2" aria-label="Animated detailed purple ASCII butterfly orbiting Punpun">
 {trails_svg}
       <g class="butterfly-orbit">
-        <circle cx="0" cy="0" r="27" fill="url(#butterfly-halo)" class="halo-pulse"/>
+        <circle cx="0" cy="0" r="38" fill="url(#butterfly-halo)" class="halo-pulse"/>
         <g class="butterfly-flap">
 {wings_block}
         </g>
@@ -315,7 +330,7 @@ def _render_right_hud(stats: GitHubStats) -> str:
         col = idx % 3
         row = idx // 3
         mx = x0 + col * 168
-        my = 136 + row * 42
+        my = 128 + row * 43
         tick_color = t["violet_primary"] if row == 0 else t["violet_deep"]
         metric_nodes.append(
             f'      <rect x="{mx}" y="{my + 2}" width="2" height="28" rx="1" fill="{tick_color}"/>'
@@ -401,14 +416,11 @@ def _render_right_hud(stats: GitHubStats) -> str:
 
     return f"""  <!-- RIGHT STREAM: BORDERLESS CYBER-NOIR TELEMETRY HUD -->
   <g>
-    <!-- Section 1: Identity & Cybersecurity Focus -->
+    <!-- Section 1: Clean Identity Header -->
     <g class="boot-2">
-      <text x="{x0}" y="62" class="prompt-cmd" xml:space="preserve"><tspan fill="{t['violet_primary']}">❯</tspan> whoami --cybersec <tspan class="cursor">█</tspan></text>
-      <text x="{x0}" y="89" class="handle-title" xml:space="preserve">{_xml(config.DISPLAY_HANDLE)}<tspan class="handle-host">{_xml(config.DISPLAY_HOST)}</tspan></text>
-      <rect x="802" y="71" width="132" height="22" rx="11" fill="#171026" stroke="{t['violet_deep']}" stroke-width="1"/>
-      <text x="868" y="85" text-anchor="middle" class="sec-badge" xml:space="preserve">CYBERSEC · DEV</text>
-      <text x="{x0}" y="110" class="tagline" xml:space="preserve">{_xml(config.ROLE_TAGLINE)}</text>
-      <line x1="{x0}" y1="123" x2="{x_right}" y2="123" stroke="url(#h-divider-grad)" stroke-width="1"/>
+      <text x="{x0}" y="78" class="handle-title" xml:space="preserve">{_xml(config.DISPLAY_HANDLE)}<tspan class="handle-host">{_xml(config.DISPLAY_HOST)}</tspan> <tspan class="cursor">_</tspan></text>
+      <text x="{x0}" y="100" class="tagline" xml:space="preserve">{_xml(config.ROLE_TAGLINE)}</text>
+      <line x1="{x0}" y1="114" x2="{x_right}" y2="114" stroke="url(#h-divider-grad)" stroke-width="1"/>
     </g>
 
     <!-- Section 2: Architectural Telemetry Ribbon -->
@@ -582,7 +594,7 @@ def build_svg(
     }}
     .butterfly-ascii {{
       font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-      font-size: 9.1px;
+      font-size: 7.9px;
       font-weight: 700;
       letter-spacing: 0px;
     }}
@@ -594,7 +606,7 @@ def build_svg(
       fill: {t['ink_muted']};
     }}
     .handle-title {{
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
       fill: {t['ink_bright']};
       letter-spacing: 0.3px;

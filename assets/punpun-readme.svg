@@ -115,7 +115,7 @@
     }
     .butterfly-ascii {
       font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-      font-size: 9.1px;
+      font-size: 7.9px;
       font-weight: 700;
       letter-spacing: 0px;
     }
@@ -127,7 +127,7 @@
       fill: #8b94ab;
     }
     .handle-title {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
       fill: #ffffff;
       letter-spacing: 0.3px;
@@ -442,8 +442,8 @@
       </g>
     </g>
 
-    <!-- PURPLE ASCII-ART BUTTERFLY + LUMINOUS DUST TRAIL ORBITING PUNPUN -->
-    <g class="boot-2" aria-label="Animated purple ASCII butterfly orbiting Punpun">
+    <!-- DETAILED PURPLE ASCII-ART BUTTERFLY + LUMINOUS DUST TRAIL ORBITING PUNPUN -->
+    <g class="boot-2" aria-label="Animated detailed purple ASCII butterfly orbiting Punpun">
       <g class="butterfly-orbit" style="animation-delay:-0.38s">
         <text x="0" y="3" text-anchor="middle" font-size="10.0" fill="#f5d0fe" opacity="0.88" class="butterfly-trail">✦</text>
       </g>
@@ -457,14 +457,17 @@
         <text x="0" y="3" text-anchor="middle" font-size="10.5" fill="#a855f7" opacity="0.30" class="butterfly-trail">°</text>
       </g>
       <g class="butterfly-orbit">
-        <circle cx="0" cy="0" r="27" fill="url(#butterfly-halo)" class="halo-pulse"/>
+        <circle cx="0" cy="0" r="38" fill="url(#butterfly-halo)" class="halo-pulse"/>
         <g class="butterfly-flap">
-          <text x="0" y="-20.5" text-anchor="middle" fill="#f5d0fe" class="butterfly-ascii" xml:space="preserve">    \   /    </text>
-          <text x="0" y="-12.3" text-anchor="middle" fill="#f0abfc" class="butterfly-ascii" xml:space="preserve"> .-. \ / .-. </text>
-          <text x="0" y="-4.1" text-anchor="middle" fill="#e879f9" class="butterfly-ascii" xml:space="preserve">(   \ | /   )</text>
-          <text x="0" y="4.1" text-anchor="middle" fill="#c084fc" class="butterfly-ascii" xml:space="preserve"> `-. \|/ .-' </text>
-          <text x="0" y="12.3" text-anchor="middle" fill="#a855f7" class="butterfly-ascii" xml:space="preserve">    / | \    </text>
-          <text x="0" y="20.5" text-anchor="middle" fill="#9333ea" class="butterfly-ascii" xml:space="preserve">   (_/ \_)   </text>
+          <text x="0" y="-30.0" text-anchor="middle" fill="#fae8ff" class="butterfly-ascii" xml:space="preserve">     \       /     </text>
+          <text x="0" y="-22.5" text-anchor="middle" fill="#f5d0fe" class="butterfly-ascii" xml:space="preserve">   .--\     /--.   </text>
+          <text x="0" y="-15.0" text-anchor="middle" fill="#f0abfc" class="butterfly-ascii" xml:space="preserve">  / .::\   /::. \  </text>
+          <text x="0" y="-7.5" text-anchor="middle" fill="#e879f9" class="butterfly-ascii" xml:space="preserve"> | :<tspan fill="#fdf4ff">(@)</tspan> \ / <tspan fill="#fdf4ff">(@)</tspan>: | </text>
+          <text x="0" y="0.0" text-anchor="middle" fill="#c084fc" class="butterfly-ascii" xml:space="preserve">  \ `::' V `::' /  </text>
+          <text x="0" y="7.5" text-anchor="middle" fill="#a855f7" class="butterfly-ascii" xml:space="preserve">   `--._/|\_.--'   </text>
+          <text x="0" y="15.0" text-anchor="middle" fill="#a855f7" class="butterfly-ascii" xml:space="preserve">     / .'|'. \     </text>
+          <text x="0" y="22.5" text-anchor="middle" fill="#9333ea" class="butterfly-ascii" xml:space="preserve">    | :` | ': |    </text>
+          <text x="0" y="30.0" text-anchor="middle" fill="#7e22ce" class="butterfly-ascii" xml:space="preserve">     \__/ \__/     </text>
         </g>
       </g>
     </g>
@@ -476,24 +479,21 @@
 
   <!-- RIGHT STREAM: BORDERLESS CYBER-NOIR TELEMETRY HUD -->
   <g>
-    <!-- Section 1: Identity & Cybersecurity Focus -->
+    <!-- Section 1: Clean Identity Header -->
     <g class="boot-2">
-      <text x="444" y="62" class="prompt-cmd" xml:space="preserve"><tspan fill="#c084fc">❯</tspan> whoami --cybersec <tspan class="cursor">█</tspan></text>
-      <text x="444" y="89" class="handle-title" xml:space="preserve">agumusfu<tspan class="handle-host">@sec-term</tspan></text>
-      <rect x="802" y="71" width="132" height="22" rx="11" fill="#171026" stroke="#7c3aed" stroke-width="1"/>
-      <text x="868" y="85" text-anchor="middle" class="sec-badge" xml:space="preserve">CYBERSEC · DEV</text>
-      <text x="444" y="110" class="tagline" xml:space="preserve">cybersecurity // offensive-defensive · automation · code</text>
-      <line x1="444" y1="123" x2="934" y2="123" stroke="url(#h-divider-grad)" stroke-width="1"/>
+      <text x="444" y="78" class="handle-title" xml:space="preserve">agumusfu<tspan class="handle-host">@sec-term</tspan> <tspan class="cursor">_</tspan></text>
+      <text x="444" y="100" class="tagline" xml:space="preserve">cybersecurity // offensive-defensive · automation · code</text>
+      <line x1="444" y1="114" x2="934" y2="114" stroke="url(#h-divider-grad)" stroke-width="1"/>
     </g>
 
     <!-- Section 2: Architectural Telemetry Ribbon -->
     <g class="boot-3">
-      <rect x="444" y="138" width="2" height="28" rx="1" fill="#c084fc"/><text x="454" y="148" class="metric-label" xml:space="preserve">COMMITS (YR/ALL)</text><text x="454" y="164" class="metric-value" xml:space="preserve">195 / 195</text>
-      <rect x="612" y="138" width="2" height="28" rx="1" fill="#c084fc"/><text x="622" y="148" class="metric-label" xml:space="preserve">STREAK (CUR/MAX)</text><text x="622" y="164" class="metric-value" xml:space="preserve">1d / 27d</text>
-      <rect x="780" y="138" width="2" height="28" rx="1" fill="#c084fc"/><text x="790" y="148" class="metric-label" xml:space="preserve">PULSE (30D/LAST)</text><text x="790" y="164" class="metric-value" xml:space="preserve">88 · just now</text>
-      <rect x="444" y="180" width="2" height="28" rx="1" fill="#7c3aed"/><text x="454" y="190" class="metric-label" xml:space="preserve">PUBLIC REPOS</text><text x="454" y="206" class="metric-value" xml:space="preserve">16</text>
-      <rect x="612" y="180" width="2" height="28" rx="1" fill="#7c3aed"/><text x="622" y="190" class="metric-label" xml:space="preserve">TOTAL STARS</text><text x="622" y="206" class="metric-value" xml:space="preserve">★ 0</text>
-      <rect x="780" y="180" width="2" height="28" rx="1" fill="#7c3aed"/><text x="790" y="190" class="metric-label" xml:space="preserve">FOLLOWERS</text><text x="790" y="206" class="metric-value" xml:space="preserve">0</text>
+      <rect x="444" y="130" width="2" height="28" rx="1" fill="#c084fc"/><text x="454" y="140" class="metric-label" xml:space="preserve">COMMITS (YR/ALL)</text><text x="454" y="156" class="metric-value" xml:space="preserve">158 / 158</text>
+      <rect x="612" y="130" width="2" height="28" rx="1" fill="#c084fc"/><text x="622" y="140" class="metric-label" xml:space="preserve">STREAK (CUR/MAX)</text><text x="622" y="156" class="metric-value" xml:space="preserve">1d / 2d</text>
+      <rect x="780" y="130" width="2" height="28" rx="1" fill="#c084fc"/><text x="790" y="140" class="metric-label" xml:space="preserve">PULSE (30D/LAST)</text><text x="790" y="156" class="metric-value" xml:space="preserve">12 · 4m ago</text>
+      <rect x="444" y="173" width="2" height="28" rx="1" fill="#7c3aed"/><text x="454" y="183" class="metric-label" xml:space="preserve">PUBLIC REPOS</text><text x="454" y="199" class="metric-value" xml:space="preserve">16</text>
+      <rect x="612" y="173" width="2" height="28" rx="1" fill="#7c3aed"/><text x="622" y="183" class="metric-label" xml:space="preserve">TOTAL STARS</text><text x="622" y="199" class="metric-value" xml:space="preserve">★ 0</text>
+      <rect x="780" y="173" width="2" height="28" rx="1" fill="#7c3aed"/><text x="790" y="183" class="metric-label" xml:space="preserve">FOLLOWERS</text><text x="790" y="199" class="metric-value" xml:space="preserve">0</text>
     </g>
 
     <!-- Section 3: Star History & 30D Activity Pulse -->
@@ -511,20 +511,19 @@
 
       <!-- Right: 30D Activity Pulse -->
       <text x="704" y="241" class="chart-title" xml:space="preserve">ACTIVITY_PULSE (30D)</text>
-      <text x="920" y="241" text-anchor="end" class="chart-meta" xml:space="preserve">88 commits</text>
-      <line x1="704.0" y1="277.0" x2="920.0" y2="277.0" stroke="#2b2440" stroke-width="1"/><rect x="704.0" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="719.6" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="735.3" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="750.9" y="252.0" width="12.6" height="25.0" rx="1.5" fill="url(#bar-high-grad)"/><rect x="766.6" y="273.4" width="12.6" height="3.6" rx="1.5" fill="#5b3a8c"/><rect x="782.2" y="273.4" width="12.6" height="3.6" rx="1.5" fill="#5b3a8c"/><rect x="797.9" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="813.5" y="269.9" width="12.6" height="7.1" rx="1.5" fill="#9333ea"/><rect x="829.1" y="262.7" width="12.6" height="14.3" rx="1.5" fill="#9333ea"/><rect x="844.8" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="860.4" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="876.1" y="273.4" width="12.6" height="3.6" rx="1.5" fill="#5b3a8c"/><rect x="891.7" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="907.4" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/>
-      <text x="704" y="292" class="spark-unicode" xml:space="preserve">[▁▁▁█▂▂▁▃▅▁▁▂▁▁]</text>
-      <text x="920" y="292" text-anchor="end" class="chart-meta" xml:space="preserve">last: just now</text>
+      <text x="920" y="241" text-anchor="end" class="chart-meta" xml:space="preserve">12 commits</text>
+      <line x1="704.0" y1="277.0" x2="920.0" y2="277.0" stroke="#2b2440" stroke-width="1"/><rect x="704.0" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="719.6" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="735.3" y="259.1" width="12.6" height="17.9" rx="1.5" fill="url(#bar-high-grad)"/><rect x="750.9" y="269.9" width="12.6" height="7.1" rx="1.5" fill="#9333ea"/><rect x="766.6" y="273.4" width="12.6" height="3.6" rx="1.5" fill="#5b3a8c"/><rect x="782.2" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="797.9" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="813.5" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="829.1" y="252.0" width="12.6" height="25.0" rx="1.5" fill="url(#bar-high-grad)"/><rect x="844.8" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="860.4" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="876.1" y="259.1" width="12.6" height="17.9" rx="1.5" fill="url(#bar-high-grad)"/><rect x="891.7" y="274.8" width="12.6" height="2.2" rx="1.5" fill="#1f1b2e"/><rect x="907.4" y="273.4" width="12.6" height="3.6" rx="1.5" fill="#5b3a8c"/>
+      <text x="704" y="292" class="spark-unicode" xml:space="preserve">[▁▁▆▃▂▁▁▁█▁▁▆▁▂]</text>
+      <text x="920" y="292" text-anchor="end" class="chart-meta" xml:space="preserve">last: 4m ago</text>
     </g>
 
     <!-- Section 4: Top Languages Spectrum -->
     <g class="boot-5">
       <text x="444" y="320" class="section-heading" xml:space="preserve"><tspan fill="#c084fc">✦</tspan> TOP_LANGUAGES</text>
       <text x="934" y="320" text-anchor="end" class="section-sub" xml:space="preserve">[byte weight]</text>
-      <text x="444" y="335.0" class="lang-row" xml:space="preserve">C#          <tspan fill="#525a70">[</tspan><tspan fill="#c084fc">███████████████</tspan><tspan fill="#3d2e5c">░░░</tspan><tspan fill="#525a70">]</tspan> <tspan fill="#f0f4ff"> 82.3%</tspan></text><text x="934" y="335.0" text-anchor="end" class="lang-bytes" xml:space="preserve">626.5 KB</text>
-      <text x="444" y="349.5" class="lang-row" xml:space="preserve">Python      <tspan fill="#525a70">[</tspan><tspan fill="#c084fc">███</tspan><tspan fill="#3d2e5c">░░░░░░░░░░░░░░░</tspan><tspan fill="#525a70">]</tspan> <tspan fill="#f0f4ff"> 17.5%</tspan></text><text x="934" y="349.5" text-anchor="end" class="lang-bytes" xml:space="preserve">133.1 KB</text>
-      <text x="444" y="364.0" class="lang-row" xml:space="preserve">PowerShell  <tspan fill="#525a70">[</tspan><tspan fill="#c084fc">█</tspan><tspan fill="#3d2e5c">░░░░░░░░░░░░░░░░░</tspan><tspan fill="#525a70">]</tspan> <tspan fill="#f0f4ff">  0.2%</tspan></text><text x="934" y="364.0" text-anchor="end" class="lang-bytes" xml:space="preserve">1.4 KB</text>
-      <text x="444" y="386.5" class="sec-note" xml:space="preserve"><tspan fill="#c084fc">sec_stack ::</tspan> appsec · vuln-mgmt · network-sec · python · c#</text>
+      <text x="444" y="335.0" class="lang-row" xml:space="preserve">C#          <tspan fill="#525a70">[</tspan><tspan fill="#c084fc">██████████████████</tspan><tspan fill="#3d2e5c"></tspan><tspan fill="#525a70">]</tspan> <tspan fill="#f0f4ff"> 98.6%</tspan></text><text x="934" y="335.0" text-anchor="end" class="lang-bytes" xml:space="preserve">15.5 MB</text>
+      <text x="444" y="349.5" class="lang-row" xml:space="preserve">Python      <tspan fill="#525a70">[</tspan><tspan fill="#c084fc">█</tspan><tspan fill="#3d2e5c">░░░░░░░░░░░░░░░░░</tspan><tspan fill="#525a70">]</tspan> <tspan fill="#f0f4ff">  1.4%</tspan></text><text x="934" y="349.5" text-anchor="end" class="lang-bytes" xml:space="preserve">213.0 KB</text>
+      <text x="444" y="372.0" class="sec-note" xml:space="preserve"><tspan fill="#c084fc">sec_stack ::</tspan> appsec · vuln-mgmt · network-sec · python · c#</text>
     </g>
 
     <!-- Section 5: Repository Spotlight -->
@@ -543,5 +542,5 @@
   <!-- Poetic Minimal Footer -->
   <line x1="20" y1="487" x2="940" y2="487" stroke="url(#h-divider-grad)" stroke-width="1"/>
   <text x="24" y="506" class="footer-quote boot-7" xml:space="preserve">☾  &quot;Dear God, dear God, tinkle hoy...&quot;</text>
-  <text x="934" y="506" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: 2026-12-29 02:22 UTC  ·  SRC: GRAPHQL</text>
+  <text x="934" y="506" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: 2026-12-29 02:27 UTC  ·  SRC: REST</text>
 </svg>

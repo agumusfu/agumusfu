@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/punpun-readme.svg" alt="agumusfu — Oyasumi Punpun &amp; Violet Butterfly Cyber-Noir HUD" width="100%" />
+  <img src="./assets/punpun-readme.svg?v=3" alt="agumusfu — Oyasumi Punpun &amp; Violet Butterfly Cyber-Noir HUD" width="100%" />
 </p>
 
 <p align="center">
