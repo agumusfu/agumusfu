@@ -56,18 +56,21 @@ _STARS: tuple[tuple[int, int, str, float, float, float, str], ...] = (
     (66, 434, "·", 12.0, 5.8, -2.2, "#8b94ab"),
 )
 
-# Intricate 9-line pure-ASCII sculpted purple butterfly (centered around x=0, y=0)
-# Features antennae, textured wing scales (::), glowing eye-spots (@), thorax, & swallowtail tips
+# Detailed 12-line pure classic ASCII-art purple butterfly (centered around x=0, y=0)
+# High-density classic ASCII linework & wing-vein shading (no gimmicky symbols)
 _BUTTERFLY_ASCII: tuple[tuple[float, str, str], ...] = (
-    (-30.0, "     \\       /     ", "#fae8ff"),  # delicate antennae
-    (-22.5, "   .--\\     /--.   ", "#f5d0fe"),  # upper wing outer rims
-    (-15.0, "  / .::\\   /::. \\  ", "#f0abfc"),  # forewing scales
-    (-7.5,  " | :(@) \\ / (@): | ", "#e879f9"),  # wide forewings + glowing eye-spots
-    (0.0,   "  \\ `::' V `::' /  ", "#c084fc"),  # inner wing curve + thorax
-    (7.5,   "   `--._/|\\_.--'   ", "#a855f7"),  # pinched waist
-    (15.0,  "     / .'|'. \\     ", "#a855f7"),  # hindwing upper veins
-    (22.5,  "    | :` | ': |    ", "#9333ea"),  # hindwing scales
-    (30.0,  "     \\__/ \\__/     ", "#7e22ce"),  # swallowtail lower tips
+    (-33.0, "       _          _       ", "#fae8ff"),  # antennae tips
+    (-27.0, "      '.\\        /.'      ", "#f5d0fe"),  # curved antennae
+    (-21.0, "     .-'`\\      /`'-.     ", "#f5d0fe"),  # forewing leading edges
+    (-15.0, "   .'  .-;\\    /;-.  '.   ", "#f0abfc"),  # upper forewing veins
+    (-9.0,  "  /  .'   :\\  /:   '.  \\  ", "#e879f9"),  # broad forewing sweep
+    (-3.0,  " |  :  ..::\\\\//::..  :  | ", "#e879f9"),  # dense inner wing shading
+    (3.0,   "  \\  '.   ':\\/:'   .'  /  ", "#c084fc"),  # lower forewing taper
+    (9.0,   "   '.  '-._/||\\._-'  .'   ", "#c084fc"),  # pinched butterfly waist
+    (15.0,  "     `--./  ||  \\.--'     ", "#a855f7"),  # hindwing upper arch
+    (21.0,  "       .' .'||'. '.       ", "#a855f7"),  # hindwing veins
+    (27.0,  "      /  .' || '.  \\      ", "#9333ea"),  # scalloped hindwing sweep
+    (33.0,  "      '._.' \\/ '._.'      ", "#7e22ce"),  # lower wing tips & tail
 )
 
 
@@ -188,24 +191,12 @@ def _build_activity_bars(
 
 
 def _render_ascii_butterfly() -> str:
-    """Build the glowing, detailed 9-line purple ASCII butterfly + trailing violet stardust."""
+    """Build the glowing, detailed 12-line classic ASCII purple butterfly + violet dust trail."""
     lines_svg: list[str] = []
     for dy, raw_line, color in _BUTTERFLY_ASCII:
-        if "(@)" in raw_line:
-            # Highlight the bioluminescent wing eye-spots (@) in radiant pale lilac
-            parts = raw_line.split("(@)")
-            content = (
-                f'{_xml(parts[0])}'
-                f'<tspan fill="#fdf4ff">(@)</tspan>'
-                f'{_xml(parts[1])}'
-                f'<tspan fill="#fdf4ff">(@)</tspan>'
-                f'{_xml(parts[2])}'
-            )
-        else:
-            content = _xml(raw_line)
         lines_svg.append(
             f'          <text x="0" y="{dy:.1f}" text-anchor="middle" '
-            f'fill="{color}" class="butterfly-ascii" xml:space="preserve">{content}</text>'
+            f'fill="{color}" class="butterfly-ascii" xml:space="preserve">{_xml(raw_line)}</text>'
         )
     wings_block = "\n".join(lines_svg)
 
@@ -226,11 +217,11 @@ def _render_ascii_butterfly() -> str:
         )
     trails_svg = "\n".join(trail_nodes)
 
-    return f"""    <!-- DETAILED PURPLE ASCII-ART BUTTERFLY + LUMINOUS DUST TRAIL ORBITING PUNPUN -->
+    return f"""    <!-- DETAILED 12-LINE PURPLE ASCII-ART BUTTERFLY + LUMINOUS DUST TRAIL ORBITING PUNPUN -->
     <g class="boot-2" aria-label="Animated detailed purple ASCII butterfly orbiting Punpun">
 {trails_svg}
       <g class="butterfly-orbit">
-        <circle cx="0" cy="0" r="38" fill="url(#butterfly-halo)" class="halo-pulse"/>
+        <circle cx="0" cy="0" r="42" fill="url(#butterfly-halo)" class="halo-pulse"/>
         <g class="butterfly-flap">
 {wings_block}
         </g>
@@ -594,7 +585,7 @@ def build_svg(
     }}
     .butterfly-ascii {{
       font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-      font-size: 7.9px;
+      font-size: 6.4px;
       font-weight: 700;
       letter-spacing: 0px;
     }}
