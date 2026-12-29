@@ -1,8 +1,11 @@
-"""Generate a self-contained, pure-CSS animated Oyasumi Punpun SVG GitHub HUD.
+"""Generate a self-contained, pure-CSS animated Oyasumi Punpun Cyber-Noir SVG HUD.
 
-Zero JavaScript: all animations (cursor blink, atmospheric rain/dust drift,
-CRT scanline sweep, intermittent manga jitter, staggered boot reveal) use
-GitHub-safe CSS @keyframes inside the SVG <style> block.
+Creative direction:
+  - Open midnight-sky composition (no rigid manga box border)
+  - Gently levitating Oyasumi Punpun Braille silhouette bathed in soft violet moonlight
+  - Orbiting, wing-flapping purple ASCII-art butterfly with luminous violet dust trail
+  - Sleek borderless cyber-noir GitHub telemetry stream on the right
+  - Zero JavaScript: 100% GitHub-safe CSS @keyframes inside <style>
 """
 
 from __future__ import annotations
@@ -23,27 +26,45 @@ except ImportError:
 SVG_WIDTH = 960
 SVG_HEIGHT = 520
 
-# Deterministic atmospheric rain/dust/star particles (x, y_start, glyph, dur_s, delay_s, opacity, size)
-# Includes gentle raindrops around Punpun's umbrella (left column) and ambient static across the HUD.
-_PARTICLES: tuple[tuple[int, int, str, float, float, float, float], ...] = (
-    (42, -10, "·", 9.5, -2.1, 0.34, 12.0),
-    (78, -20, ".", 11.2, -6.4, 0.28, 13.0),
-    (112, -15, "·", 8.4, -1.2, 0.30, 11.0),
-    (148, -25, "*", 13.5, -8.7, 0.22, 10.0),
-    (186, -12, "·", 10.1, -4.5, 0.32, 12.0),
-    (226, -18, ".", 9.0, -7.2, 0.26, 13.0),
-    (264, -10, "+", 14.2, -3.6, 0.18, 10.0),
-    (302, -22, "·", 8.8, -5.9, 0.34, 12.0),
-    (342, -14, ".", 11.8, -0.8, 0.28, 13.0),
-    (366, -16, "·", 10.4, -9.1, 0.24, 11.0),
-    (438, -20, "·", 12.6, -4.0, 0.18, 11.0),
-    (512, -15, ".", 14.0, -9.8, 0.16, 12.0),
-    (594, -18, "*", 15.5, -2.5, 0.14, 10.0),
-    (672, -12, "·", 11.9, -6.2, 0.18, 11.0),
-    (748, -24, "+", 16.0, -11.4, 0.14, 10.0),
-    (828, -14, "·", 12.4, -3.3, 0.18, 11.0),
-    (898, -18, ".", 13.2, -7.8, 0.16, 12.0),
-    (932, -10, "·", 10.8, -1.9, 0.20, 11.0),
+# Midnight rain streaks across the open nocturnal left sky (x, y_start, glyph, dur, delay, opacity, size, color)
+_RAIN_DROPS: tuple[tuple[int, int, str, float, float, float, float, str], ...] = (
+    (28, -12, "│", 6.8, -1.4, 0.24, 11.0, "#8b94ab"),
+    (56, -24, "·", 8.5, -4.2, 0.34, 12.0, "#c084fc"),
+    (88, -18, ":", 7.4, -2.8, 0.22, 11.0, "#8b94ab"),
+    (124, -10, "│", 6.2, -5.1, 0.18, 10.0, "#7c3aed"),
+    (162, -22, "·", 9.2, -0.7, 0.32, 12.0, "#e9d5ff"),
+    (196, -15, ".", 7.9, -3.5, 0.26, 13.0, "#8b94ab"),
+    (238, -26, "│", 6.5, -6.0, 0.20, 10.5, "#a855f7"),
+    (276, -12, "·", 8.8, -2.2, 0.34, 12.0, "#c084fc"),
+    (316, -20, ":", 7.1, -4.9, 0.22, 11.0, "#8b94ab"),
+    (352, -16, "│", 6.9, -1.1, 0.20, 10.5, "#7c3aed"),
+    (386, -24, "·", 9.5, -7.3, 0.28, 12.0, "#d8b4fe"),
+    (404, -14, ".", 8.1, -3.9, 0.18, 12.0, "#8b94ab"),
+)
+
+# Subtle twinkling nocturnal stars in the upper-left sky (x, y, glyph, size, dur, delay, color)
+_STARS: tuple[tuple[int, int, str, float, float, float, str], ...] = (
+    (76, 46, "✦", 10.0, 4.2, -0.8, "#e9d5ff"),
+    (142, 34, "·", 13.0, 5.5, -2.1, "#c084fc"),
+    (284, 38, "✧", 10.5, 4.8, -3.4, "#d8b4fe"),
+    (348, 56, "·", 12.0, 3.9, -1.5, "#a855f7"),
+    (382, 92, "✦", 8.5, 5.2, -4.0, "#f0abfc"),
+    (44, 136, "·", 11.0, 4.6, -2.7, "#c084fc"),
+    (368, 224, "✧", 8.5, 6.1, -1.2, "#c084fc"),
+    (52, 318, "·", 11.0, 5.0, -3.1, "#a855f7"),
+    (376, 412, "✦", 8.0, 4.4, -0.4, "#d8b4fe"),
+    (66, 434, "·", 12.0, 5.8, -2.2, "#8b94ab"),
+)
+
+# Pure ASCII sculpted purple butterfly lines (centered symmetrically around x=0, y=0)
+# Broad upper wings, pinched waist, swallowtail lower wings, delicate antennae
+_BUTTERFLY_ASCII: tuple[tuple[float, str, str], ...] = (
+    (-20.5, "    \\   /    ", "#f5d0fe"),  # antennae
+    (-12.3, " .-. \\ / .-. ", "#f0abfc"),  # upper wing crests
+    (-4.1,  "(   \\ | /   )", "#e879f9"),  # wide upper wings
+    (4.1,   " `-. \\|/ .-' ", "#c084fc"),  # butterfly waist + core
+    (12.3,  "    / | \\    ", "#a855f7"),  # lower wing inner curves
+    (20.5,  "   (_/ \\_)   ", "#9333ea"),  # lower swallowtail wings
 )
 
 
@@ -66,14 +87,6 @@ def _format_bytes(num_bytes: int) -> str:
     return f"{num_bytes} B"
 
 
-def _format_ascii_bar(percent: float, width: int = 16) -> str:
-    clamped = max(0.0, min(100.0, percent))
-    filled = int(round((clamped / 100.0) * width))
-    if clamped > 0 and filled == 0:
-        filled = 1
-    return ("█" * filled) + ("░" * (width - filled))
-
-
 def _build_star_step_chart(
     counts: list[int],
     x: float,
@@ -81,30 +94,28 @@ def _build_star_step_chart(
     width: float,
     height: float,
 ) -> str:
-    """Render a crisp monochrome stepped line chart for cumulative Star History."""
+    """Render a glowing violet-silver stepped line chart for cumulative Star History."""
     series = counts if counts else [0] * 12
     n = len(series)
     max_val = max(series) if series else 0
 
-    # Subtle dotted horizontal guide lines
     mid_y = y + height / 2.0
     bot_y = y + height
     guides = (
         f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x + width:.1f}" y2="{y:.1f}" '
-        f'stroke="#1c2128" stroke-width="1" stroke-dasharray="2,3"/>'
+        f'stroke="#1c2030" stroke-width="1" stroke-dasharray="2,4"/>'
         f'<line x1="{x:.1f}" y1="{mid_y:.1f}" x2="{x + width:.1f}" y2="{mid_y:.1f}" '
-        f'stroke="#1c2128" stroke-width="1" stroke-dasharray="2,3"/>'
+        f'stroke="#1c2030" stroke-width="1" stroke-dasharray="2,4"/>'
         f'<line x1="{x:.1f}" y1="{bot_y:.1f}" x2="{x + width:.1f}" y2="{bot_y:.1f}" '
-        f'stroke="#262c36" stroke-width="1"/>'
+        f'stroke="#2b2440" stroke-width="1"/>'
     )
 
     if max_val <= 0:
-        # Clean flat baseline when awaiting first star
         return (
             f"{guides}"
             f'<line x1="{x:.1f}" y1="{bot_y - 1:.1f}" x2="{x + width:.1f}" y2="{bot_y - 1:.1f}" '
-            f'stroke="#8b949e" stroke-width="1.4" stroke-dasharray="4,2"/>'
-            f'<circle cx="{x + width:.1f}" cy="{bot_y - 1:.1f}" r="2.2" fill="#e6edf3"/>'
+            f'stroke="#a855f7" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.85"/>'
+            f'<circle cx="{x + width:.1f}" cy="{bot_y - 1:.1f}" r="2.6" fill="#e9d5ff"/>'
         )
 
     step_x = width / max(1, n - 1)
@@ -114,7 +125,6 @@ def _build_star_step_chart(
         ratio = val / max_val
         py = bot_y - (ratio * (height - 4.0)) - 2.0
         if i > 0:
-            # Stepped horizontal segment before vertical step
             line_pts.append((px, line_pts[-1][1]))
         line_pts.append((px, py))
 
@@ -124,10 +134,11 @@ def _build_star_step_chart(
 
     return (
         f"{guides}"
-        f'<polygon points="{area_pts}" fill="url(#spark-fill)"/>'
-        f'<polyline points="{poly_str}" fill="none" stroke="#e6edf3" '
-        f'stroke-width="1.5" stroke-linejoin="miter"/>'
-        f'<circle cx="{end_x:.1f}" cy="{end_y:.1f}" r="2.4" fill="#ffffff"/>'
+        f'<polygon points="{area_pts}" fill="url(#violet-area-grad)"/>'
+        f'<polyline points="{poly_str}" fill="none" stroke="url(#violet-line-grad)" '
+        f'stroke-width="1.7" stroke-linejoin="miter"/>'
+        f'<circle cx="{end_x:.1f}" cy="{end_y:.1f}" r="3.8" fill="#a855f7" opacity="0.35"/>'
+        f'<circle cx="{end_x:.1f}" cy="{end_y:.1f}" r="2.2" fill="#f5d0fe"/>'
     )
 
 
@@ -138,7 +149,7 @@ def _build_activity_bars(
     width: float,
     height: float,
 ) -> str:
-    """Render a crisp 14-column monochrome activity bar graph mirroring the sparkline."""
+    """Render a sleek 14-column violet equalizer bar graph for 30-day commit pulse."""
     blocks = "▁▂▃▄▅▆▇█"
     chars = list(sparkline) if sparkline else ["▁"] * 14
     n = len(chars)
@@ -148,121 +159,177 @@ def _build_activity_bars(
 
     parts = [
         f'<line x1="{x:.1f}" y1="{bot_y:.1f}" x2="{x + width:.1f}" y2="{bot_y:.1f}" '
-        f'stroke="#262c36" stroke-width="1"/>'
+        f'stroke="#2b2440" stroke-width="1"/>'
     ]
     for i, ch in enumerate(chars):
         level = blocks.find(ch)
         if level < 0:
             level = 0
         ratio = (level / 7.0) if level > 0 else 0.08
-        bh = max(2.0, ratio * (height - 2.0))
+        bh = max(2.2, ratio * (height - 2.0))
         bx = x + i * (bar_w + gap)
         by = bot_y - bh
-        fill = "#e6edf3" if level >= 4 else ("#8b949e" if level >= 1 else "#262c36")
+        if level >= 5:
+            fill = "url(#bar-high-grad)"
+        elif level >= 2:
+            fill = "#9333ea"
+        elif level >= 1:
+            fill = "#5b3a8c"
+        else:
+            fill = "#1f1b2e"
         parts.append(
             f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" '
-            f'rx="1" fill="{fill}"/>'
+            f'rx="1.5" fill="{fill}"/>'
         )
     return "".join(parts)
 
 
-def _render_punpun_panel(art: AsciiArtResult) -> str:
-    """Build the left-column manga panel containing Punpun ASCII/Braille art."""
-    # Panel rect: x=18, y=44, w=364, h=434 (center x = 200)
-    panel_x, panel_y, panel_w, panel_h = 18, 44, 364, 434
-    center_x = panel_x + panel_w / 2.0
+def _render_ascii_butterfly() -> str:
+    """Build the glowing, wing-flapping purple ASCII butterfly + trailing violet stardust."""
+    lines_svg: list[str] = []
+    for dy, raw_line, color in _BUTTERFLY_ASCII:
+        lines_svg.append(
+            f'          <text x="0" y="{dy:.1f}" text-anchor="middle" '
+            f'fill="{color}" class="butterfly-ascii" xml:space="preserve">{_xml(raw_line)}</text>'
+        )
+    wings_block = "\n".join(lines_svg)
 
-    # Render art lines centered cleanly inside y=78..468
+    # Four delayed stardust particles riding the exact same orbit behind the butterfly
+    trails = [
+        ("✦", -0.38, 0.88, 10.0, "#f5d0fe"),
+        ("✧", -0.78, 0.65, 9.0, "#f0abfc"),
+        ("·", -1.22, 0.48, 13.0, "#c084fc"),
+        ("°", -1.68, 0.30, 10.5, "#a855f7"),
+    ]
+    trail_nodes: list[str] = []
+    for glyph, delay, opacity, size, color in trails:
+        trail_nodes.append(
+            f'      <g class="butterfly-orbit" style="animation-delay:{delay:.2f}s">\n'
+            f'        <text x="0" y="3" text-anchor="middle" font-size="{size:.1f}" '
+            f'fill="{color}" opacity="{opacity:.2f}" class="butterfly-trail">{_xml(glyph)}</text>\n'
+            f"      </g>"
+        )
+    trails_svg = "\n".join(trail_nodes)
+
+    return f"""    <!-- PURPLE ASCII-ART BUTTERFLY + LUMINOUS DUST TRAIL ORBITING PUNPUN -->
+    <g class="boot-2" aria-label="Animated purple ASCII butterfly orbiting Punpun">
+{trails_svg}
+      <g class="butterfly-orbit">
+        <circle cx="0" cy="0" r="27" fill="url(#butterfly-halo)" class="halo-pulse"/>
+        <g class="butterfly-flap">
+{wings_block}
+        </g>
+      </g>
+    </g>"""
+
+
+def _render_nocturnal_scene(art: AsciiArtResult) -> str:
+    """Build the open left-side nocturnal Punpun scene with moonlight, stars, rain, and butterfly."""
+    center_x = 205.0
     row_count = max(1, len(art.lines))
-    top_y = 87.0
-    line_step = min(11.3, 382.0 / row_count)
+    top_y = 78.0
+    line_step = min(11.3, 384.0 / row_count)
     css_class = "punpun-braille" if art.mode == "braille" else "punpun-ascii"
 
-    text_lines: list[str] = []
+    art_lines: list[str] = []
     for idx, raw_line in enumerate(art.lines):
         ly = top_y + idx * line_step
-        escaped = _xml(raw_line)
-        text_lines.append(
-            f'      <text x="{center_x:.1f}" y="{ly:.1f}" text-anchor="middle" '
-            f'class="{css_class}" xml:space="preserve">{escaped}</text>'
+        art_lines.append(
+            f'        <text x="{center_x:.1f}" y="{ly:.1f}" text-anchor="middle" '
+            f'class="{css_class}" xml:space="preserve">{_xml(raw_line)}</text>'
         )
+    punpun_block = "\n".join(art_lines)
 
-    art_block = "\n".join(text_lines)
-    mode_tag = "BRAILLE-2x4" if art.mode == "braille" else "ASCII-RAMP"
+    star_nodes = "\n".join(
+        f'      <text x="{x}" y="{y}" font-size="{size:.1f}" fill="{color}" '
+        f'class="star-twinkle" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
+        f"{_xml(glyph)}</text>"
+        for x, y, glyph, size, dur, delay, color in _STARS
+    )
 
-    # Manga corner brackets (L-ticks) for crisp print-panel framing
-    x1, y1 = panel_x, panel_y
-    x2, y2 = panel_x + panel_w, panel_y + panel_h
-    tick = 10
+    rain_nodes = "\n".join(
+        f'      <text x="{x}" y="{y}" font-size="{size:.1f}" fill="{color}" opacity="{opacity:.2f}" '
+        f'class="rain-drop" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
+        f"{_xml(glyph)}</text>"
+        for x, y, glyph, dur, delay, opacity, size, color in _RAIN_DROPS
+    )
 
-    return f"""  <!-- LEFT COLUMN: OYASUMI PUNPUN MANGA PANEL -->
-  <g class="boot-1">
-    <rect x="{panel_x}" y="{panel_y}" width="{panel_w}" height="{panel_h}" rx="4"
-          fill="{config.THEME['bg_panel']}" stroke="{config.THEME['border']}" stroke-width="1"/>
-    <!-- Subtle halftone texture inside manga panel -->
-    <rect x="{panel_x + 1}" y="{panel_y + 1}" width="{panel_w - 2}" height="{panel_h - 2}" rx="3"
-          fill="url(#manga-dots)" opacity="0.55"/>
+    butterfly_svg = _render_ascii_butterfly()
 
-    <!-- Manga corner ticks -->
-    <path d="M{x1},{y1 + tick} L{x1},{y1} L{x1 + tick},{y1}
-             M{x2 - tick},{y1} L{x2},{y1} L{x2},{y1 + tick}
-             M{x1},{y2 - tick} L{x1},{y2} L{x1 + tick},{y2}
-             M{x2 - tick},{y2} L{x2},{y2} L{x2},{y2 - tick}"
-          fill="none" stroke="{config.THEME['ink_muted']}" stroke-width="1.2"/>
+    return f"""  <!-- LEFT SCENE: OPEN MIDNIGHT SKY + FLOATING PUNPUN + PURPLE ASCII BUTTERFLY -->
+  <g clip-path="url(#left-scene-clip)">
+    <!-- Ambient twilight & moonlight violet glows -->
+    <ellipse cx="204" cy="238" rx="195" ry="205" fill="url(#twilight-aura)"/>
+    <ellipse cx="222" cy="296" rx="95" ry="110" fill="url(#orchid-haze)"/>
 
-    <!-- Panel header strip -->
-    <text x="{panel_x + 12}" y="{panel_y + 18}" class="panel-meta" xml:space="preserve">PANEL 01 // PUNPUN_UMBRELLA.INK</text>
-    <text x="{x2 - 12}" y="{panel_y + 18}" text-anchor="end" class="panel-meta-dim" xml:space="preserve">[{mode_tag}]</text>
-    <line x1="{panel_x + 10}" y1="{panel_y + 25}" x2="{x2 - 10}" y2="{panel_y + 25}"
-          stroke="#1c2128" stroke-width="1"/>
-
-    <!-- Clipped Punpun ASCII/Braille art + subtle glitch & CRT scanline sweep -->
-    <g clip-path="url(#left-panel-clip)">
-      <g class="punpun-glitch">
-{art_block}
-      </g>
-      <rect x="{panel_x}" y="{panel_y + 26}" width="{panel_w}" height="30"
-            fill="url(#scanline-grad)" class="crt-scanline"/>
+    <!-- Minimalist Crescent Moon (top-left sky) -->
+    <g class="boot-1" opacity="0.92">
+      <circle cx="44" cy="58" r="18" fill="url(#moon-halo)"/>
+      <circle cx="44" cy="58" r="9.5" fill="#e9d5ff" mask="url(#crescent-mask)"/>
     </g>
+
+    <!-- Twinkling Nocturnal Stars -->
+    <g aria-hidden="true">
+{star_nodes}
+    </g>
+
+    <!-- Midnight Rain Streaks -->
+    <g aria-hidden="true">
+{rain_nodes}
+    </g>
+
+    <!-- Soft violet shadow beneath floating Punpun -->
+    <ellipse cx="244" cy="466" rx="58" ry="6" fill="url(#ground-shadow)" class="shadow-breathe"/>
+
+    <!-- Gently Levitating Oyasumi Punpun (No rigid panel box) -->
+    <g class="boot-1">
+      <g class="punpun-float">
+        <g class="punpun-glitch">
+{punpun_block}
+        </g>
+      </g>
+    </g>
+
+{butterfly_svg}
   </g>"""
 
 
 def _render_right_hud(stats: GitHubStats) -> str:
-    """Build the right-column cybersecurity terminal HUD."""
-    rx, ry, rw, rh = 398, 44, 544, 434
-    inner_x = 416
-    inner_right = 924
+    """Build the sleek borderless cyber-noir telemetry stream on the right side."""
+    x0 = 444
+    x_right = 934
+    t = config.THEME
 
-    # 3x2 core metrics grid (3 cards * 164px + 2 gaps * 8px = 508px)
+    # 3x2 borderless architectural stat ribbon with violet vertical accent ticks
     metrics = [
-        ("STARS", f"★ {stats.total_stars:,}"),
-        ("PUBLIC REPOS", f"{stats.public_repos:,}"),
-        ("FOLLOWERS", f"{stats.followers:,}"),
         ("COMMITS (YR/ALL)", f"{stats.commits_year:,} / {stats.commits_all_time:,}"),
         ("STREAK (CUR/MAX)", f"{stats.current_streak}d / {stats.longest_streak}d"),
         ("PULSE (30D/LAST)", f"{stats.commits_last_30d} · {stats.last_commit_relative}"),
+        ("PUBLIC REPOS", f"{stats.public_repos:,}"),
+        ("TOTAL STARS", f"★ {stats.total_stars:,}"),
+        ("FOLLOWERS", f"{stats.followers:,}"),
     ]
 
-    metric_cards: list[str] = []
+    metric_nodes: list[str] = []
     for idx, (label, val) in enumerate(metrics):
         col = idx % 3
         row = idx // 3
-        cx = inner_x + col * 172
-        cy = 124 + row * 40
-        metric_cards.append(
-            f'      <rect x="{cx}" y="{cy}" width="164" height="34" rx="3" '
-            f'fill="{config.THEME["bg_inset"]}" stroke="#21262d" stroke-width="1"/>'
-            f'<text x="{cx + 9}" y="{cy + 12}" class="metric-label" xml:space="preserve">{_xml(label)}</text>'
-            f'<text x="{cx + 9}" y="{cy + 27}" class="metric-value" xml:space="preserve">{_xml(val)}</text>'
+        mx = x0 + col * 168
+        my = 136 + row * 42
+        tick_color = t["violet_primary"] if row == 0 else t["violet_deep"]
+        metric_nodes.append(
+            f'      <rect x="{mx}" y="{my + 2}" width="2" height="28" rx="1" fill="{tick_color}"/>'
+            f'<text x="{mx + 10}" y="{my + 12}" class="metric-label" xml:space="preserve">{_xml(label)}</text>'
+            f'<text x="{mx + 10}" y="{my + 28}" class="metric-value" xml:space="preserve">{_xml(val)}</text>'
         )
-    metrics_svg = "\n".join(metric_cards)
+    metrics_svg = "\n".join(metric_nodes)
 
-    # Star history stepped line chart (left) & 30d commit activity histogram (right)
+    # Dual telemetry waveforms (Star History + 30D Activity Pulse)
     star_chart = _build_star_step_chart(
-        stats.star_history_counts, x=428, y=231, width=234, height=27
+        stats.star_history_counts, x=458, y=250, width=216, height=27
     )
     activity_bars = _build_activity_bars(
-        stats.activity_30d_sparkline, x=690, y=231, width=222, height=27
+        stats.activity_30d_sparkline, x=704, y=250, width=216, height=27
     )
     start_lbl, end_lbl = stats.star_history_labels
     star_status = (
@@ -271,40 +338,49 @@ def _render_right_hud(stats: GitHubStats) -> str:
         else "awaiting first ★"
     )
 
-    # Top Languages (up to 5 rows, strictly aligned monospace bars)
+    # Top Languages with dual-tone violet/indigo ASCII progress bars
     lang_rows: list[str] = []
     langs = stats.top_languages[:5]
+    bar_width = 18
     if not langs:
         lang_rows.append(
-            f'      <text x="{inner_x}" y="320" class="muted-mono" xml:space="preserve">'
+            f'      <text x="{x0}" y="340" class="muted-mono" xml:space="preserve">'
             f"no language telemetry yet</text>"
         )
     else:
         for i, lang in enumerate(langs):
-            ly = 315 + i * 15
+            ly = 335 + i * 14.5
             lname = _truncate(lang.name, 11)
-            bar = _format_ascii_bar(lang.percent, width=18)
-            line_str = f"{lname:<11} [{bar}] {lang.percent:5.1f}%"
+            clamped = max(0.0, min(100.0, lang.percent))
+            filled_n = int(round((clamped / 100.0) * bar_width))
+            if clamped > 0 and filled_n == 0:
+                filled_n = 1
+            filled_str = "█" * filled_n
+            empty_str = "░" * (bar_width - filled_n)
+            pct_str = f"{lang.percent:5.1f}%"
             size_str = _format_bytes(lang.bytes_count)
             lang_rows.append(
-                f'      <text x="{inner_x}" y="{ly}" class="lang-row" xml:space="preserve">{_xml(line_str)}</text>'
-                f'<text x="{inner_right}" y="{ly}" text-anchor="end" class="lang-bytes" xml:space="preserve">{_xml(size_str)}</text>'
+                f'      <text x="{x0}" y="{ly:.1f}" class="lang-row" xml:space="preserve">'
+                f'{_xml(f"{lname:<11}")} <tspan fill="#525a70">[</tspan>'
+                f'<tspan fill="{t["violet_primary"]}">{filled_str}</tspan>'
+                f'<tspan fill="{t["violet_track"]}">{empty_str}</tspan>'
+                f'<tspan fill="#525a70">]</tspan> '
+                f'<tspan fill="{t["ink_primary"]}">{_xml(pct_str)}</tspan></text>'
+                f'<text x="{x_right}" y="{ly:.1f}" text-anchor="end" class="lang-bytes" xml:space="preserve">{_xml(size_str)}</text>'
             )
-        # If fewer than 5 languages are present, show a subtle cybersecurity stack note
-        # so the panel keeps clean vertical balance without awkward dead space.
         if len(langs) <= 3:
-            note_y = 315 + len(langs) * 15 + 6
+            note_y = 335 + len(langs) * 14.5 + 8
             lang_rows.append(
-                f'      <text x="{inner_x}" y="{note_y}" class="sec-note" xml:space="preserve">'
-                f'sec_stack :: {_xml(config.SECURITY_INTERESTS)}</text>'
+                f'      <text x="{x0}" y="{note_y:.1f}" class="sec-note" xml:space="preserve">'
+                f'<tspan fill="{t["violet_primary"]}">sec_stack ::</tspan> {_xml(config.SECURITY_INTERESTS)}</text>'
             )
     langs_svg = "\n".join(lang_rows)
 
-    # Top 3 Pinned / Starred Repos Spotlight
+    # Top 3 Pinned / Active Repos Spotlight
     repo_rows: list[str] = []
     repos = stats.top_repos[:3]
     for i, repo in enumerate(repos):
-        ry_row = 418 + i * 20
+        ry_row = 435 + i * 18.5
         rname = _truncate(repo.name, 28)
         pin_mark = "◆" if repo.is_pinned else "▸"
         pin_badge = " [PIN]" if repo.is_pinned else ""
@@ -312,83 +388,70 @@ def _render_right_hud(stats: GitHubStats) -> str:
         star_tag = f"★ {repo.stars:,}"
         if i % 2 == 0:
             repo_rows.append(
-                f'      <rect x="{inner_x - 4}" y="{ry_row - 12}" width="516" height="17" rx="2" '
-                f'fill="#11151c" opacity="0.7"/>'
+                f'      <rect x="{x0 - 6}" y="{ry_row - 11.5:.1f}" width="502" height="16.5" rx="3" '
+                f'fill="#141122" opacity="0.68"/>'
             )
         repo_rows.append(
-            f'      <text x="{inner_x}" y="{ry_row}" class="repo-name" xml:space="preserve">'
-            f'{_xml(f"{pin_mark} {rname}{pin_badge}")}</text>'
-            f'<text x="852" y="{ry_row}" text-anchor="end" class="repo-lang" xml:space="preserve">{_xml(lang_tag)}</text>'
-            f'<text x="{inner_right}" y="{ry_row}" text-anchor="end" class="repo-stars" xml:space="preserve">{_xml(star_tag)}</text>'
+            f'      <text x="{x0}" y="{ry_row:.1f}" class="repo-name" xml:space="preserve">'
+            f'<tspan fill="{t["violet_primary"]}">{pin_mark}</tspan> {_xml(f"{rname}{pin_badge}")}</text>'
+            f'<text x="868" y="{ry_row:.1f}" text-anchor="end" class="repo-lang" xml:space="preserve">{_xml(lang_tag)}</text>'
+            f'<text x="{x_right}" y="{ry_row:.1f}" text-anchor="end" class="repo-stars" xml:space="preserve">{_xml(star_tag)}</text>'
         )
     repos_svg = "\n".join(repo_rows)
 
-    return f"""  <!-- RIGHT COLUMN: CYBERSECURITY TERMINAL TELEMETRY HUD -->
+    return f"""  <!-- RIGHT STREAM: BORDERLESS CYBER-NOIR TELEMETRY HUD -->
   <g>
-    <rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="4"
-          fill="{config.THEME['bg_panel']}" stroke="{config.THEME['border']}" stroke-width="1"/>
-
-    <!-- Section 1: Terminal Boot & Identity Header -->
+    <!-- Section 1: Identity & Cybersecurity Focus -->
     <g class="boot-2">
-      <text x="{inner_x}" y="66" class="prompt-cmd" xml:space="preserve">$ whoami --sec-telemetry <tspan class="cursor">█</tspan></text>
-      <text x="{inner_x}" y="87" class="handle-title header-glitch" xml:space="preserve">{_xml(config.DISPLAY_HANDLE)}</text>
-      <rect x="802" y="73" width="122" height="18" rx="2" fill="#11151c" stroke="#30363d" stroke-width="1"/>
-      <text x="863" y="85" text-anchor="middle" class="sec-badge" xml:space="preserve">CYBERSEC · DEV</text>
-      <text x="{inner_x}" y="105" class="tagline" xml:space="preserve">{_xml(config.ROLE_TAGLINE)}</text>
-      <line x1="{inner_x}" y1="115" x2="{inner_right}" y2="115" stroke="#21262d" stroke-width="1"/>
+      <text x="{x0}" y="62" class="prompt-cmd" xml:space="preserve"><tspan fill="{t['violet_primary']}">❯</tspan> whoami --cybersec <tspan class="cursor">█</tspan></text>
+      <text x="{x0}" y="89" class="handle-title" xml:space="preserve">{_xml(config.DISPLAY_HANDLE)}<tspan class="handle-host">{_xml(config.DISPLAY_HOST)}</tspan></text>
+      <rect x="802" y="71" width="132" height="22" rx="11" fill="#171026" stroke="{t['violet_deep']}" stroke-width="1"/>
+      <text x="868" y="85" text-anchor="middle" class="sec-badge" xml:space="preserve">CYBERSEC · DEV</text>
+      <text x="{x0}" y="110" class="tagline" xml:space="preserve">{_xml(config.ROLE_TAGLINE)}</text>
+      <line x1="{x0}" y1="123" x2="{x_right}" y2="123" stroke="url(#h-divider-grad)" stroke-width="1"/>
     </g>
 
-    <!-- Section 2: Core Metrics 3x2 Grid -->
+    <!-- Section 2: Architectural Telemetry Ribbon -->
     <g class="boot-3">
 {metrics_svg}
     </g>
 
     <!-- Section 3: Star History & 30D Activity Pulse -->
     <g class="boot-4">
-      <rect x="{inner_x}" y="208" width="508" height="72" rx="3"
-            fill="#0e1218" stroke="#21262d" stroke-width="1"/>
-      <line x1="676" y1="216" x2="676" y2="272" stroke="#1c2128" stroke-width="1"/>
+      <rect x="{x0}" y="226" width="490" height="75" rx="6"
+            fill="#0d101a" stroke="#221d36" stroke-width="1"/>
+      <line x1="689" y1="235" x2="689" y2="292" stroke="#221d36" stroke-width="1"/>
 
       <!-- Left: Star History -->
-      <text x="428" y="222" class="chart-title" xml:space="preserve">STAR_HISTORY</text>
-      <text x="662" y="222" text-anchor="end" class="chart-meta" xml:space="preserve">{_xml(f"{start_lbl}..{end_lbl}")}</text>
+      <text x="458" y="241" class="chart-title" xml:space="preserve">STAR_HISTORY</text>
+      <text x="674" y="241" text-anchor="end" class="chart-meta" xml:space="preserve">{_xml(f"{start_lbl}..{end_lbl}")}</text>
       {star_chart}
-      <text x="428" y="272" class="spark-unicode" xml:space="preserve">[{_xml(stats.star_history_sparkline)}]</text>
-      <text x="662" y="272" text-anchor="end" class="chart-meta" xml:space="preserve">{_xml(star_status)}</text>
+      <text x="458" y="292" class="spark-unicode" xml:space="preserve">[{_xml(stats.star_history_sparkline)}]</text>
+      <text x="674" y="292" text-anchor="end" class="chart-meta" xml:space="preserve">{_xml(star_status)}</text>
 
       <!-- Right: 30D Activity Pulse -->
-      <text x="690" y="222" class="chart-title" xml:space="preserve">ACTIVITY_PULSE (30D)</text>
-      <text x="912" y="222" text-anchor="end" class="chart-meta" xml:space="preserve">{_xml(f"{stats.commits_last_30d} commits")}</text>
+      <text x="704" y="241" class="chart-title" xml:space="preserve">ACTIVITY_PULSE (30D)</text>
+      <text x="920" y="241" text-anchor="end" class="chart-meta" xml:space="preserve">{_xml(f"{stats.commits_last_30d} commits")}</text>
       {activity_bars}
-      <text x="690" y="272" class="spark-unicode" xml:space="preserve">[{_xml(stats.activity_30d_sparkline)}]</text>
-      <text x="912" y="272" text-anchor="end" class="chart-meta" xml:space="preserve">{_xml(f"last: {stats.last_commit_relative}")}</text>
+      <text x="704" y="292" class="spark-unicode" xml:space="preserve">[{_xml(stats.activity_30d_sparkline)}]</text>
+      <text x="920" y="292" text-anchor="end" class="chart-meta" xml:space="preserve">{_xml(f"last: {stats.last_commit_relative}")}</text>
     </g>
 
-    <!-- Section 4: Top Languages -->
+    <!-- Section 4: Top Languages Spectrum -->
     <g class="boot-5">
-      <text x="{inner_x}" y="298" class="section-heading" xml:space="preserve">// TOP_LANGUAGES  [byte weight]</text>
+      <text x="{x0}" y="320" class="section-heading" xml:space="preserve"><tspan fill="{t['violet_primary']}">✦</tspan> TOP_LANGUAGES</text>
+      <text x="{x_right}" y="320" text-anchor="end" class="section-sub" xml:space="preserve">[byte weight]</text>
 {langs_svg}
     </g>
 
-    <!-- Section 5: Top Pinned / Starred Repos Spotlight -->
+    <!-- Section 5: Repository Spotlight -->
     <g class="boot-6">
-      <line x1="{inner_x}" y1="384" x2="{inner_right}" y2="384" stroke="#21262d" stroke-width="1"/>
-      <text x="{inner_x}" y="399" class="section-heading" xml:space="preserve">// REPO_SPOTLIGHT [pinned / active]</text>
+      <line x1="{x0}" y1="402" x2="{x_right}" y2="402" stroke="url(#h-divider-grad)" stroke-width="1"/>
+      <text x="{x0}" y="417" class="section-heading" xml:space="preserve"><tspan fill="{t['violet_primary']}">✦</tspan> REPO_SPOTLIGHT</text>
+      <text x="{x_right}" y="417" text-anchor="end" class="section-sub" xml:space="preserve">[pinned / active]</text>
 {repos_svg}
     </g>
   </g>"""
-
-
-def _render_atmosphere() -> str:
-    """Build subtle falling monochrome ASCII rain/dust/star particles."""
-    nodes: list[str] = []
-    for x, y, glyph, dur, delay, opacity, size in _PARTICLES:
-        nodes.append(
-            f'    <text x="{x}" y="{y}" font-size="{size:.1f}" opacity="{opacity:.2f}" '
-            f'class="particle" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
-            f"{_xml(glyph)}</text>"
-        )
-    return "\n".join(nodes)
 
 
 def build_svg(
@@ -399,68 +462,115 @@ def build_svg(
     """Assemble the complete self-contained SVG document."""
     t = config.THEME
     source_tag = stats.data_source.upper()
-    atmosphere_svg = _render_atmosphere()
-    left_panel_svg = _render_punpun_panel(art)
+    left_scene_svg = _render_nocturnal_scene(art)
     right_hud_svg = _render_right_hud(stats)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SVG_WIDTH} {SVG_HEIGHT}" width="{SVG_WIDTH}" height="{SVG_HEIGHT}" role="img" aria-label="{_xml(stats.username)} Oyasumi Punpun Animated GitHub Telemetry HUD">
-  <title>{_xml(stats.username)} — Oyasumi Punpun Terminal HUD</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SVG_WIDTH} {SVG_HEIGHT}" width="{SVG_WIDTH}" height="{SVG_HEIGHT}" role="img" aria-label="{_xml(stats.username)} Oyasumi Punpun Violet Butterfly Cyber-Noir GitHub HUD">
+  <title>{_xml(stats.username)} — Oyasumi Punpun &amp; Violet Butterfly Telemetry HUD</title>
   <defs>
-    <pattern id="manga-dots" width="8" height="8" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="0.6" fill="{t['ink_bright']}" opacity="0.08"/>
-    </pattern>
-
-    <linearGradient id="scanline-grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{t['scanline']}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t['scanline']}" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="{t['scanline']}" stop-opacity="0"/>
+    <!-- Deep midnight canvas gradient -->
+    <linearGradient id="bg-canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07080e"/>
+      <stop offset="48%" stop-color="#0b0d16"/>
+      <stop offset="100%" stop-color="#0d1117"/>
     </linearGradient>
 
-    <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{t['ink_bright']}" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="{t['ink_bright']}" stop-opacity="0.01"/>
+    <!-- Subtle violet-to-slate outer border -->
+    <linearGradient id="frame-border-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4c2c7a"/>
+      <stop offset="45%" stop-color="#252238"/>
+      <stop offset="100%" stop-color="#1f2433"/>
     </linearGradient>
 
-    <clipPath id="inner-clip">
-      <rect x="2" y="33" width="{SVG_WIDTH - 4}" height="{SVG_HEIGHT - 68}" rx="4"/>
-    </clipPath>
+    <!-- Fading vertical atmospheric divider -->
+    <linearGradient id="v-divider-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="75%" stop-color="#4c2c7a" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </linearGradient>
 
-    <clipPath id="left-panel-clip">
-      <rect x="20" y="70" width="360" height="406" rx="2"/>
+    <!-- Fading horizontal violet hairline -->
+    <linearGradient id="h-divider-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#2b2440" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1f2433" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Ambient twilight violet aura behind Punpun's umbrella -->
+    <radialGradient id="twilight-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9333ea" stop-opacity="0.20"/>
+      <stop offset="52%" stop-color="#6d28d9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#08090e" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orchid-haze" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#a855f7" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#08090e" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="moon-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="butterfly-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="ground-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#08090e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Chart gradients -->
+    <linearGradient id="violet-area-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.01"/>
+    </linearGradient>
+
+    <linearGradient id="violet-line-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9333ea"/>
+      <stop offset="60%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f5d0fe"/>
+    </linearGradient>
+
+    <linearGradient id="bar-high-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0abfc"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+
+    <!-- Crisp crescent moon mask -->
+    <mask id="crescent-mask">
+      <rect x="28" y="42" width="32" height="32" fill="white"/>
+      <circle cx="49" cy="55" r="8.2" fill="black"/>
+    </mask>
+
+    <!-- Subtle starfield grain clipped to left scene -->
+    <clipPath id="left-scene-clip">
+      <rect x="4" y="4" width="414" height="482" rx="10"/>
     </clipPath>
   </defs>
 
   <style><![CDATA[
-    .mono, text {{
+    text {{
       font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
     }}
-    .chrome-title {{
-      font-size: 11px;
-      fill: {t['ink_secondary']};
-      letter-spacing: 0.4px;
-    }}
-    .chrome-right {{
-      font-size: 10px;
-      fill: {t['ink_muted']};
-      letter-spacing: 0.3px;
-    }}
-    .live-dot {{
-      fill: {t['ink_bright']};
-      animation: live-pulse 2.6s ease-in-out infinite;
-    }}
-    .panel-meta {{
-      font-size: 9.5px;
-      fill: {t['ink_muted']};
-      letter-spacing: 0.5px;
-    }}
-    .panel-meta-dim {{
+    .top-meta {{
       font-size: 9.5px;
       fill: {t['ink_dim']};
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
+    }}
+    .live-dot {{
+      fill: {t['violet_primary']};
+      animation: live-pulse 2.4s ease-in-out infinite;
     }}
     .punpun-braille {{
       font-family: 'Segoe UI Symbol', 'Apple Braille', 'Noto Sans Symbols 2', 'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-      font-size: 10.6px;
+      font-size: 10.7px;
       fill: {t['ink_primary']};
       letter-spacing: 0px;
     }}
@@ -470,66 +580,84 @@ def build_svg(
       fill: {t['ink_primary']};
       letter-spacing: 0.2px;
     }}
+    .butterfly-ascii {{
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+      font-size: 9.1px;
+      font-weight: 700;
+      letter-spacing: 0px;
+    }}
+    .butterfly-trail {{
+      font-family: 'JetBrains Mono', Consolas, monospace;
+    }}
     .prompt-cmd {{
       font-size: 11px;
       fill: {t['ink_muted']};
     }}
     .handle-title {{
-      font-size: 15.5px;
+      font-size: 20px;
       font-weight: 700;
       fill: {t['ink_bright']};
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+    }}
+    .handle-host {{
+      font-size: 13.5px;
+      font-weight: 500;
+      fill: {t['violet_primary']};
     }}
     .sec-badge {{
-      font-size: 9.5px;
-      font-weight: 600;
-      fill: {t['ink_primary']};
-      letter-spacing: 0.8px;
+      font-size: 9.2px;
+      font-weight: 700;
+      fill: {t['violet_bright']};
+      letter-spacing: 0.9px;
     }}
     .tagline {{
-      font-size: 10.5px;
+      font-size: 10.3px;
       fill: {t['ink_muted']};
     }}
     .metric-label {{
-      font-size: 8.5px;
+      font-size: 8.4px;
       fill: {t['ink_muted']};
       letter-spacing: 0.6px;
     }}
     .metric-value {{
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       fill: {t['ink_primary']};
     }}
     .chart-title {{
-      font-size: 9.5px;
+      font-size: 9.3px;
       font-weight: 700;
       fill: {t['ink_primary']};
       letter-spacing: 0.5px;
     }}
     .chart-meta {{
-      font-size: 9px;
+      font-size: 8.8px;
       fill: {t['ink_muted']};
     }}
     .spark-unicode {{
-      font-size: 9.5px;
-      fill: {t['ink_secondary']};
+      font-size: 9.3px;
+      fill: {t['violet_primary']};
     }}
     .section-heading {{
       font-size: 10px;
-      font-weight: 600;
-      fill: {t['ink_muted']};
-      letter-spacing: 0.6px;
+      font-weight: 700;
+      fill: {t['ink_secondary']};
+      letter-spacing: 0.7px;
+    }}
+    .section-sub {{
+      font-size: 9px;
+      fill: {t['ink_dim']};
     }}
     .lang-row {{
       font-size: 11px;
       fill: {t['ink_primary']};
     }}
     .lang-bytes {{
-      font-size: 9.5px;
+      font-size: 9.3px;
       fill: {t['ink_muted']};
     }}
     .sec-note {{
-      font-size: 10px;
+      font-size: 9.8px;
       fill: {t['ink_muted']};
     }}
     .muted-mono {{
@@ -541,45 +669,62 @@ def build_svg(
       fill: {t['ink_primary']};
     }}
     .repo-lang {{
-      font-size: 10px;
+      font-size: 9.8px;
       fill: {t['ink_muted']};
     }}
     .repo-stars {{
-      font-size: 10.5px;
+      font-size: 10.3px;
       font-weight: 600;
-      fill: {t['ink_secondary']};
+      fill: {t['violet_bright']};
     }}
     .footer-quote {{
-      font-size: 10.5px;
-      fill: {t['ink_muted']};
+      font-size: 10.3px;
+      fill: #a295be;
       font-style: italic;
     }}
     .footer-sync {{
-      font-size: 9.5px;
-      fill: {t['ink_muted']};
+      font-size: 9.2px;
+      fill: {t['ink_dim']};
       letter-spacing: 0.4px;
     }}
-    .particle {{
-      fill: {t['ink_primary']};
+
+    /* === PURE CSS ANIMATIONS === */
+    .cursor {{
+      fill: {t['violet_bright']};
+      animation: blink 1.05s steps(1, end) infinite;
+    }}
+    .punpun-float {{
+      animation: levitate 6.5s ease-in-out infinite;
+    }}
+    .punpun-glitch {{
+      animation: manga-shimmer 9s steps(1, end) infinite;
+    }}
+    .shadow-breathe {{
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: shadow-pulse 6.5s ease-in-out infinite;
+    }}
+    .butterfly-orbit {{
+      animation: orbit-punpun 14s cubic-bezier(0.42, 0.08, 0.58, 0.92) infinite;
+    }}
+    .butterfly-flap {{
+      animation: wing-flap 0.44s ease-in-out infinite;
+    }}
+    .halo-pulse {{
+      animation: halo-glow 0.88s ease-in-out infinite;
+    }}
+    .rain-drop {{
       animation-name: rain-fall;
       animation-timing-function: linear;
       animation-iteration-count: infinite;
     }}
-    .cursor {{
-      fill: {t['ink_bright']};
-      animation: blink 1.05s steps(1, end) infinite;
-    }}
-    .crt-scanline {{
-      animation: scanline-sweep 7.5s ease-in-out infinite;
-    }}
-    .punpun-glitch {{
-      animation: manga-glitch 8s steps(1, end) infinite;
-    }}
-    .header-glitch {{
-      animation: text-flicker 7s linear infinite;
+    .star-twinkle {{
+      animation-name: twinkle;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
     }}
 
-    /* Staggered terminal boot-up reveal (opacity-only prevents Chromium SVG tile clipping) */
+    /* Staggered opacity-only boot reveal (prevents Chromium wide-group tile clipping) */
     .boot-1 {{ animation: boot-in 0.36s ease-out 0.04s backwards; }}
     .boot-2 {{ animation: boot-in 0.36s ease-out 0.12s backwards; }}
     .boot-3 {{ animation: boot-in 0.36s ease-out 0.20s backwards; }}
@@ -594,38 +739,59 @@ def build_svg(
     }}
 
     @keyframes live-pulse {{
-      0%, 100% {{ opacity: 0.95; }}
+      0%, 100% {{ opacity: 1; }}
       50% {{ opacity: 0.25; }}
+    }}
+
+    @keyframes levitate {{
+      0%, 100% {{ transform: translateY(0px); }}
+      50% {{ transform: translateY(-6px); }}
+    }}
+
+    @keyframes shadow-pulse {{
+      0%, 100% {{ opacity: 0.85; transform: scaleX(1); }}
+      50% {{ opacity: 0.45; transform: scaleX(0.84); }}
+    }}
+
+    @keyframes manga-shimmer {{
+      0%, 93%, 100% {{ transform: translate(0px, 0px); opacity: 1; }}
+      94.5% {{ transform: translate(1.4px, 0px); opacity: 0.84; }}
+      96% {{ transform: translate(-1.1px, 0.4px); opacity: 0.94; }}
+      97.5% {{ transform: translate(0px, 0px); opacity: 1; }}
+    }}
+
+    /* Graceful 3D-feel figure-8 orbit around Punpun's umbrella, face, and floating silhouette */
+    @keyframes orbit-punpun {{
+      0%   {{ transform: translate(318px, 246px) rotate(-14deg) scale(1.04); opacity: 1; }}
+      14%  {{ transform: translate(352px, 146px) rotate(-24deg) scale(0.92); opacity: 0.92; }}
+      28%  {{ transform: translate(238px, 68px)  rotate(-6deg)  scale(0.84); opacity: 0.82; }}
+      43%  {{ transform: translate(92px, 114px)  rotate(18deg)  scale(0.90); opacity: 0.90; }}
+      58%  {{ transform: translate(88px, 266px)  rotate(20deg)  scale(1.06); opacity: 1; }}
+      73%  {{ transform: translate(178px, 368px) rotate(-10deg) scale(1.08); opacity: 1; }}
+      87%  {{ transform: translate(324px, 344px) rotate(-24deg) scale(0.98); opacity: 0.96; }}
+      100% {{ transform: translate(318px, 246px) rotate(-14deg) scale(1.04); opacity: 1; }}
+    }}
+
+    @keyframes wing-flap {{
+      0%, 100% {{ transform: scaleX(1) scaleY(1); }}
+      50% {{ transform: scaleX(0.30) scaleY(1.06); }}
+    }}
+
+    @keyframes halo-glow {{
+      0%, 100% {{ opacity: 0.92; }}
+      50% {{ opacity: 0.45; }}
     }}
 
     @keyframes rain-fall {{
       0% {{ transform: translateY(0px); opacity: 0; }}
-      12% {{ opacity: 0.34; }}
-      85% {{ opacity: 0.26; }}
-      100% {{ transform: translateY(485px); opacity: 0; }}
+      14% {{ opacity: 0.34; }}
+      84% {{ opacity: 0.24; }}
+      100% {{ transform: translateY(490px); opacity: 0; }}
     }}
 
-    @keyframes scanline-sweep {{
-      0%, 10% {{ transform: translateY(-40px); opacity: 0; }}
-      20% {{ opacity: 0.95; }}
-      82% {{ opacity: 0.85; }}
-      95%, 100% {{ transform: translateY(430px); opacity: 0; }}
-    }}
-
-    @keyframes manga-glitch {{
-      0%, 91%, 100% {{ transform: translate(0px, 0px); opacity: 1; }}
-      92% {{ transform: translate(1.8px, 0px); opacity: 0.82; }}
-      93.5% {{ transform: translate(-1.4px, 0.5px); opacity: 0.94; }}
-      95% {{ transform: translate(0.8px, -0.4px); opacity: 0.78; }}
-      96.5% {{ transform: translate(0px, 0px); opacity: 1; }}
-    }}
-
-    @keyframes text-flicker {{
-      0%, 94%, 100% {{ opacity: 1; }}
-      95% {{ opacity: 0.55; }}
-      96% {{ opacity: 1; }}
-      97.5% {{ opacity: 0.72; }}
-      98.5% {{ opacity: 1; }}
+    @keyframes twinkle {{
+      0%, 100% {{ opacity: 0.85; }}
+      50% {{ opacity: 0.16; }}
     }}
 
     @keyframes boot-in {{
@@ -634,43 +800,40 @@ def build_svg(
     }}
 
     @media (prefers-reduced-motion: reduce) {{
-      .particle, .crt-scanline, .punpun-glitch, .header-glitch, .live-dot {{
+      .punpun-float, .punpun-glitch, .shadow-breathe,
+      .butterfly-orbit, .butterfly-flap, .halo-pulse,
+      .rain-drop, .star-twinkle, .live-dot {{
         animation: none;
       }}
+      .butterfly-orbit {{
+        transform: translate(318px, 246px) rotate(-14deg);
+      }}
       .boot-1, .boot-2, .boot-3, .boot-4, .boot-5, .boot-6, .boot-7 {{
-        opacity: 1;
         animation: none;
       }}
     }}
   ]]></style>
 
-  <!-- Outer GitHub Dark Mode Frame -->
-  <rect x="0.5" y="0.5" width="{SVG_WIDTH - 1}" height="{SVG_HEIGHT - 1}" rx="8"
-        fill="{t['bg_outer']}" stroke="{t['border']}" stroke-width="1"/>
+  <!-- Outer Seamless Midnight Frame -->
+  <rect x="0.5" y="0.5" width="{SVG_WIDTH - 1}" height="{SVG_HEIGHT - 1}" rx="12"
+        fill="url(#bg-canvas)" stroke="url(#frame-border-grad)" stroke-width="1"/>
 
-  <!-- Top Terminal Chrome Bar -->
-  <g>
-    <circle cx="22" cy="17" r="3.5" fill="none" stroke="{t['ink_muted']}" stroke-width="1"/>
-    <circle cx="36" cy="17" r="3.5" fill="none" stroke="{t['ink_muted']}" stroke-width="1"/>
-    <circle cx="50" cy="17" r="3.5" fill="{t['ink_muted']}"/>
-    <text x="66" y="21" class="chrome-title" xml:space="preserve">tty0 // oyasumi-punpun :: {_xml(config.DISPLAY_HANDLE)}</text>
-    <text x="940" y="21" text-anchor="end" class="chrome-right" xml:space="preserve">SEC-HUD // <tspan class="live-dot">●</tspan> SYNCED</text>
-    <line x1="1" y1="33" x2="{SVG_WIDTH - 1}" y2="33" stroke="{t['border']}" stroke-width="1"/>
-  </g>
+  <!-- Subtle Top Atmospheric Meta -->
+  <text x="24" y="25" class="top-meta" xml:space="preserve">oyasumi.punpun // midnight.rain</text>
+  <text x="934" y="25" text-anchor="end" class="top-meta" xml:space="preserve">SEC-HUD // <tspan class="live-dot">●</tspan> SYNCED</text>
 
-  <!-- Atmospheric Monochrome Rain / Dust Layer -->
-  <g clip-path="url(#inner-clip)" aria-hidden="true">
-{atmosphere_svg}
-  </g>
+{left_scene_svg}
 
-{left_panel_svg}
+  <!-- Subtle Fading Violet Atmospheric Divider -->
+  <line x1="422" y1="36" x2="422" y2="478" stroke="url(#v-divider-grad)" stroke-width="1"/>
+  <text x="422" y="258" text-anchor="middle" font-size="8" fill="{t['violet_primary']}" opacity="0.65">◆</text>
 
 {right_hud_svg}
 
-  <!-- Bottom Existential Manga Footer Bar -->
-  <line x1="1" y1="487" x2="{SVG_WIDTH - 1}" y2="487" stroke="{t['border']}" stroke-width="1"/>
-  <text x="18" y="508" class="footer-quote boot-7" xml:space="preserve">&gt; &quot;{_xml(quote)}&quot;</text>
-  <text x="942" y="508" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: {_xml(stats.synced_at_utc)}  //  SRC: {_xml(source_tag)}</text>
+  <!-- Poetic Minimal Footer -->
+  <line x1="20" y1="487" x2="{SVG_WIDTH - 20}" y2="487" stroke="url(#h-divider-grad)" stroke-width="1"/>
+  <text x="24" y="506" class="footer-quote boot-7" xml:space="preserve">☾  &quot;{_xml(quote)}&quot;</text>
+  <text x="934" y="506" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: {_xml(stats.synced_at_utc)}  ·  SRC: {_xml(source_tag)}</text>
 </svg>
 """
 
@@ -696,7 +859,7 @@ def generate_dashboard(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate the animated Oyasumi Punpun GitHub Profile SVG."
+        description="Generate the animated Oyasumi Punpun Violet Butterfly GitHub Profile SVG."
     )
     parser.add_argument("--user", default=config.GITHUB_USERNAME, help="GitHub username")
     parser.add_argument(

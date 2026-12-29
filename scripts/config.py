@@ -9,7 +9,8 @@ OUTPUT_SVG = ASSETS_DIR / "punpun-readme.svg"
 
 # GitHub identity & profile metadata
 GITHUB_USERNAME = "agumusfu"
-DISPLAY_HANDLE = "agumusfu@sec-term"
+DISPLAY_HANDLE = "agumusfu"
+DISPLAY_HOST = "@sec-term"
 ROLE_TAGLINE = "cybersecurity // offensive-defensive · automation · code"
 SECURITY_INTERESTS = "appsec · vuln-mgmt · network-sec · python · c#"
 
@@ -18,7 +19,7 @@ SECURITY_INTERESTS = "appsec · vuln-mgmt · network-sec · python · c#"
 ASCII_MODE = "braille"
 ASCII_RAMP = " .:-=+*#%@"
 
-# Grid dimensions tuned for the left manga panel inside a 960x500 SVG viewport
+# Grid dimensions tuned for the open midnight-sky left scene inside a 960x520 SVG
 BRAILLE_COLS = 42
 BRAILLE_ROWS = 34
 CLASSIC_ASCII_COLS = 44
@@ -31,25 +32,29 @@ BRAILLE_THRESHOLD = 165         # Luminance cutoff (0-255, higher = captures fai
 CONTRAST_BOOST = 1.65           # Pre-quantization contrast multiplier
 AUTO_CROP_PADDING = 0.03        # 3% quiet margin around ink bounding box
 
-# SVG theme (GitHub Dark Mode monochrome manga palette)
+# SVG theme (Midnight Cyber-Noir + Violet Butterfly Accent for GitHub Dark Mode)
 THEME = {
+    "bg_deep": "#08090e",
     "bg_outer": "#0d1117",
-    "bg_panel": "#0a0c10",
-    "bg_inset": "#11151c",
-    "border": "#262c36",
-    "border_bright": "#484f58",
+    "bg_glass": "#10131c",
+    "border": "#1f2433",
+    "border_violet": "#3b275c",
     "ink_bright": "#ffffff",
-    "ink_primary": "#e6edf3",
-    "ink_secondary": "#b1bac4",
-    "ink_muted": "#8b949e",
-    "ink_dim": "#484f58",
-    "scanline": "#ffffff",
+    "ink_primary": "#f0f4ff",
+    "ink_secondary": "#c5cde0",
+    "ink_muted": "#8b94ab",
+    "ink_dim": "#525a70",
+    "violet_bright": "#f0abfc",   # luminous orchid highlight (butterfly wing tips)
+    "violet_primary": "#c084fc",  # signature electric lavender-violet
+    "violet_mid": "#a855f7",      # core purple butterfly glow
+    "violet_deep": "#7c3aed",     # ambient twilight aura / accents
+    "violet_track": "#3d2e5c",    # crisp muted violet-indigo track for empty bar blocks
 }
 
-# Existential Oyasumi Punpun footer quotes (deterministic or rotating)
+# Existential Oyasumi Punpun footer quotes
 PUNPUN_QUOTES = [
     "Dear God, dear God, tinkle hoy...",
     "goodnight, punpun.",
-    "even on quiet nights, the static keeps humming.",
+    "chasing violet static beneath a quiet rain.",
 ]
 DEFAULT_QUOTE = PUNPUN_QUOTES[0]

@@ -385,7 +385,7 @@ def _fetch_via_graphql(username: str, token: str) -> GitHubStats:
                 )
             )
     sorted_own = sorted(
-        own_repos,
+        [r for r in own_repos if r["name"].lower() != username.lower()] or own_repos,
         key=lambda r: (int(r.get("stargazerCount", 0)), r.get("pushedAt") or ""),
         reverse=True,
     )
@@ -545,9 +545,10 @@ def _fetch_via_rest(username: str) -> GitHubStats:
     effective_lang_bytes = lang_bytes if lang_bytes else fallback_lang_weights
     top_languages = compute_top_languages(effective_lang_bytes, top_n=5)
 
-    # Top 3 spotlight repos sorted by stars desc, then recently pushed
+    # Top 3 spotlight repos sorted by stars desc, then recently pushed (skip profile README repo)
+    candidate_repos = [r for r in own_repos if r["name"].lower() != username.lower()] or own_repos
     sorted_own = sorted(
-        own_repos,
+        candidate_repos,
         key=lambda r: (int(r.get("stargazers_count", 0)), r.get("pushed_at") or ""),
         reverse=True,
     )
