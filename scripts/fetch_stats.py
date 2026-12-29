@@ -44,6 +44,10 @@ class RepoSpotlight:
     stars: int
     language: str
     is_pinned: bool = False
+    forks: int = 0
+    description: str = ""
+    url: str = ""
+    pushed_relative: str = "n/a"
 
 
 @dataclass
@@ -64,6 +68,7 @@ class GitHubStats:
     activity_30d_sparkline: str = "▁▁▁▁▁▁▁▁▁▁▁▁"
     top_languages: list[LanguageStat] = field(default_factory=list)
     top_repos: list[RepoSpotlight] = field(default_factory=list)
+    showcase_repos: list[RepoSpotlight] = field(default_factory=list)
     synced_at_utc: str = ""
     data_source: str = "rest"  # "graphql" | "rest" | "fallback"
 
@@ -227,6 +232,50 @@ def compute_top_languages(lang_bytes: dict[str, int], top_n: int = 5) -> list[La
     ]
 
 
+def _select_showcase_repos(
+    username: str,
+    pinned: list[RepoSpotlight],
+    all_own: list[RepoSpotlight],
+    limit: int = config.REPO_CARD_COUNT,
+) -> list[RepoSpotlight]:
+    """Order showcase repos: GitHub pinned -> featured cybersecurity repos -> stars/recent."""
+    selected: list[RepoSpotlight] = []
+    seen: set[str] = set()
+
+    def _add(item: RepoSpotlight) -> None:
+        key = item.name.lower()
+        if key not in seen and key != username.lower():
+            seen.add(key)
+            if not item.description:
+                item.description = config.REPO_FALLBACK_DESCRIPTIONS.get(
+                    item.name, f"{item.language} project by @{username}."
+                )
+            if not item.url:
+                item.url = f"https://github.com/{username}/{item.name}"
+            selected.append(item)
+
+    # 1. Pinned repositories first
+    for item in pinned:
+        _add(item)
+
+    # 2. Featured security repos from config
+    by_lower = {r.name.lower(): r for r in all_own}
+    for feat_name in config.FEATURED_REPOS:
+        if len(selected) >= limit:
+            break
+        match = by_lower.get(feat_name.lower())
+        if match:
+            _add(match)
+
+    # 3. Remaining slots filled by starred / recently active own repos
+    for item in all_own:
+        if len(selected) >= limit:
+            break
+        _add(item)
+
+    return selected[:limit]
+
+
 def _graphql_post(query: str, variables: dict[str, Any], token: str) -> dict[str, Any]:
     headers = {
         "Authorization": f"Bearer {token}",
@@ -295,7 +344,11 @@ def _fetch_via_graphql(username: str, token: str) -> GitHubStats:
           nodes {
             ... on Repository {
               name
+              url
+              description
               stargazerCount
+              forkCount
+              pushedAt
               primaryLanguage { name }
             }
           }
@@ -308,8 +361,11 @@ def _fetch_via_graphql(username: str, token: str) -> GitHubStats:
         ) {
           nodes {
             name
+            url
+            description
             isFork
             stargazerCount
+            forkCount
             pushedAt
             primaryLanguage { name }
             languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
@@ -368,42 +424,43 @@ def _fetch_via_graphql(username: str, token: str) -> GitHubStats:
                 lang_bytes[node["name"]] += int(edge.get("size", 0))
     top_languages = compute_top_languages(lang_bytes, top_n=5)
 
-    # Top 3 spotlight: pinned repos first, then top starred / most recently pushed
+    # Build rich RepoSpotlight objects for pinned & own repos
     pinned_nodes = [n for n in (user.get("pinnedItems") or {}).get("nodes") or [] if n]
-    spotlight: list[RepoSpotlight] = []
-    seen: set[str] = set()
-    for p in pinned_nodes:
-        name = p["name"]
-        if name not in seen:
-            seen.add(name)
-            spotlight.append(
-                RepoSpotlight(
-                    name=name,
-                    stars=int(p.get("stargazerCount", 0)),
-                    language=(p.get("primaryLanguage") or {}).get("name") or "Code",
-                    is_pinned=True,
-                )
-            )
-    sorted_own = sorted(
+    pinned_list = [
+        RepoSpotlight(
+            name=p["name"],
+            stars=int(p.get("stargazerCount", 0)),
+            forks=int(p.get("forkCount", 0)),
+            language=(p.get("primaryLanguage") or {}).get("name") or "Code",
+            description=(p.get("description") or "").strip(),
+            url=p.get("url") or f"https://github.com/{username}/{p['name']}",
+            pushed_relative=format_relative_time(p.get("pushedAt"), now=now),
+            is_pinned=True,
+        )
+        for p in pinned_nodes
+    ]
+    sorted_own_nodes = sorted(
         [r for r in own_repos if r["name"].lower() != username.lower()] or own_repos,
         key=lambda r: (int(r.get("stargazerCount", 0)), r.get("pushedAt") or ""),
         reverse=True,
     )
-    for r in sorted_own:
-        if len(spotlight) >= 3:
-            break
-        name = r["name"]
-        if name not in seen:
-            seen.add(name)
-            spotlight.append(
-                RepoSpotlight(
-                    name=name,
-                    stars=int(r.get("stargazerCount", 0)),
-                    language=(r.get("primaryLanguage") or {}).get("name") or "Code",
-                    is_pinned=False,
-                )
-            )
-    spotlight = spotlight[:3]
+    own_list = [
+        RepoSpotlight(
+            name=r["name"],
+            stars=int(r.get("stargazerCount", 0)),
+            forks=int(r.get("forkCount", 0)),
+            language=(r.get("primaryLanguage") or {}).get("name") or "Code",
+            description=(r.get("description") or "").strip(),
+            url=r.get("url") or f"https://github.com/{username}/{r['name']}",
+            pushed_relative=format_relative_time(r.get("pushedAt"), now=now),
+            is_pinned=False,
+        )
+        for r in sorted_own_nodes
+    ]
+    showcase_repos = _select_showcase_repos(
+        username, pinned=pinned_list, all_own=own_list, limit=config.REPO_CARD_COUNT
+    )
+    spotlight = showcase_repos[:3]
 
     # Current year commits + batched all-time commits across contribution years
     year_contrib = user["yearContrib"]
@@ -488,6 +545,7 @@ def _fetch_via_graphql(username: str, token: str) -> GitHubStats:
         activity_30d_sparkline=activity_spark,
         top_languages=top_languages,
         top_repos=spotlight,
+        showcase_repos=showcase_repos,
         synced_at_utc=now.strftime("%Y-%m-%d %H:%M UTC"),
         data_source="graphql",
     )
@@ -545,22 +603,30 @@ def _fetch_via_rest(username: str) -> GitHubStats:
     effective_lang_bytes = lang_bytes if lang_bytes else fallback_lang_weights
     top_languages = compute_top_languages(effective_lang_bytes, top_n=5)
 
-    # Top 3 spotlight repos sorted by stars desc, then recently pushed (skip profile README repo)
+    # Showcase & spotlight repos (featured security repos prioritized over homework)
     candidate_repos = [r for r in own_repos if r["name"].lower() != username.lower()] or own_repos
     sorted_own = sorted(
         candidate_repos,
         key=lambda r: (int(r.get("stargazers_count", 0)), r.get("pushed_at") or ""),
         reverse=True,
     )
-    spotlight = [
+    own_list = [
         RepoSpotlight(
             name=r["name"],
             stars=int(r.get("stargazers_count", 0)),
+            forks=int(r.get("forks_count", 0)),
             language=r.get("language") or "Code",
+            description=(r.get("description") or "").strip(),
+            url=r.get("html_url") or f"https://github.com/{username}/{r['name']}",
+            pushed_relative=format_relative_time(r.get("pushed_at"), now=now),
             is_pinned=False,
         )
-        for r in sorted_own[:3]
+        for r in sorted_own
     ]
+    showcase_repos = _select_showcase_repos(
+        username, pinned=[], all_own=own_list, limit=config.REPO_CARD_COUNT
+    )
+    spotlight = showcase_repos[:3]
 
     # Public events -> recent commits, 30-day activity sparkline, approximate streak
     daily_counts: dict[date, int] = defaultdict(int)
@@ -663,6 +729,7 @@ def _fetch_via_rest(username: str) -> GitHubStats:
         activity_30d_sparkline=activity_spark,
         top_languages=top_languages,
         top_repos=spotlight,
+        showcase_repos=showcase_repos,
         synced_at_utc=now.strftime("%Y-%m-%d %H:%M UTC"),
         data_source="rest",
     )
@@ -673,6 +740,48 @@ def get_fallback_stats(username: str = config.GITHUB_USERNAME) -> GitHubStats:
     now = _utc_now()
     sample_stars = [0, 0, 1, 1, 2, 3, 4, 5, 7, 9, 11, 14]
     sample_activity = [0, 1, 2, 0, 3, 4, 1, 2, 5, 3, 1, 4, 2, 3]
+    fallback_repos = [
+        RepoSpotlight(
+            name="SiberVarlikZafiyetYonetim",
+            stars=6,
+            forks=1,
+            language="C#",
+            description="Siber Varlık ve Zafiyet Yönetim Sistemi",
+            url=f"https://github.com/{username}/SiberVarlikZafiyetYonetim",
+            pushed_relative="5d ago",
+            is_pinned=True,
+        ),
+        RepoSpotlight(
+            name="codesentinel",
+            stars=5,
+            forks=2,
+            language="Python",
+            description="Enterprise-grade secret & malicious code scanner with GUI",
+            url=f"https://github.com/{username}/codesentinel",
+            pushed_relative="2mo ago",
+            is_pinned=True,
+        ),
+        RepoSpotlight(
+            name="network-security-scorer",
+            stars=3,
+            forks=0,
+            language="Python",
+            description=config.REPO_FALLBACK_DESCRIPTIONS["network-security-scorer"],
+            url=f"https://github.com/{username}/network-security-scorer",
+            pushed_relative="2mo ago",
+            is_pinned=True,
+        ),
+        RepoSpotlight(
+            name="offline-password-vault",
+            stars=2,
+            forks=0,
+            language="Python",
+            description=config.REPO_FALLBACK_DESCRIPTIONS["offline-password-vault"],
+            url=f"https://github.com/{username}/offline-password-vault",
+            pushed_relative="2mo ago",
+            is_pinned=False,
+        ),
+    ]
     return GitHubStats(
         username=username,
         total_stars=14,
@@ -695,11 +804,8 @@ def get_fallback_stats(username: str = config.GITHUB_USERNAME) -> GitHubStats:
             LanguageStat("Shell", 14500, 4.3),
             LanguageStat("HTML", 8500, 2.5),
         ],
-        top_repos=[
-            RepoSpotlight("SiberVarlikZafiyetYonetim", 6, "C#", is_pinned=True),
-            RepoSpotlight("network-security-scorer", 5, "Python", is_pinned=True),
-            RepoSpotlight("codesentinel", 3, "Python", is_pinned=True),
-        ],
+        top_repos=fallback_repos[:3],
+        showcase_repos=fallback_repos,
         synced_at_utc=now.strftime("%Y-%m-%d %H:%M UTC"),
         data_source="fallback",
     )

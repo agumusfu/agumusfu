@@ -17,10 +17,12 @@ from xml.sax.saxutils import escape
 try:
     from scripts import config
     from scripts.fetch_stats import GitHubStats, fetch_github_stats
+    from scripts.generate_repo_cards import generate_repo_cards, sync_readme_repo_cards
     from scripts.image_to_ascii import AsciiArtResult, RenderMode, image_to_ascii
 except ImportError:
     import config  # type: ignore
     from fetch_stats import GitHubStats, fetch_github_stats  # type: ignore
+    from generate_repo_cards import generate_repo_cards, sync_readme_repo_cards  # type: ignore
     from image_to_ascii import AsciiArtResult, RenderMode, image_to_ascii  # type: ignore
 
 SVG_WIDTH = 960
@@ -848,8 +850,9 @@ def generate_dashboard(
     mode: RenderMode = config.ASCII_MODE,  # type: ignore[assignment]
     quote: str = config.DEFAULT_QUOTE,
     use_fallback: bool = False,
+    with_repo_cards: bool = True,
 ) -> Path:
-    """Run full pipeline: image -> ASCII/Braille + live GitHub stats -> animated SVG."""
+    """Run full pipeline: image -> ASCII/Braille + live GitHub stats -> animated SVGs."""
     art = image_to_ascii(image_path=image_path, mode=mode)
     stats = fetch_github_stats(username=username, use_fallback_only=use_fallback)
     svg_content = build_svg(stats=stats, art=art, quote=quote)
@@ -857,6 +860,14 @@ def generate_dashboard(
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(svg_content, encoding="utf-8")
+
+    # Also regenerate clickable 2x2 repo cards & sync README block when updating the default output
+    is_default_target = out.resolve() == config.OUTPUT_SVG.resolve()
+    if with_repo_cards and is_default_target and stats.showcase_repos:
+        cards = generate_repo_cards(stats.showcase_repos, output_dir=config.REPOS_ASSETS_DIR)
+        sync_readme_repo_cards(cards, readme_path=config.README_PATH)
+        print(f"[generate_svg] Wrote {len(cards)} clickable repo cards -> {config.REPOS_ASSETS_DIR}")
+
     return out
 
 

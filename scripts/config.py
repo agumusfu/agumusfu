@@ -4,8 +4,10 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT_DIR / "assets"
+REPOS_ASSETS_DIR = ASSETS_DIR / "repos"
 SOURCE_IMAGE = ASSETS_DIR / "source_punpun.png"
 OUTPUT_SVG = ASSETS_DIR / "punpun-readme.svg"
+README_PATH = ROOT_DIR / "README.md"
 
 # GitHub identity & profile metadata
 GITHUB_USERNAME = "agumusfu"
@@ -13,6 +15,31 @@ DISPLAY_HANDLE = "agumusfu"
 DISPLAY_HOST = "@sec-term"
 ROLE_TAGLINE = "cybersecurity // offensive-defensive · automation · code"
 SECURITY_INTERESTS = "appsec · vuln-mgmt · network-sec · python · c#"
+
+# Showcase card ordering: GitHub pinned repos always take top priority, followed by
+# these featured cybersecurity projects (so coursework repos never bury security work).
+REPO_CARD_COUNT = 4
+FEATURED_REPOS = [
+    "SiberVarlikZafiyetYonetim",
+    "codesentinel",
+    "network-security-scorer",
+    "offline-password-vault",
+]
+
+# Clean fallback descriptions used ONLY when a repository has no GitHub description set
+REPO_FALLBACK_DESCRIPTIONS = {
+    "SiberVarlikZafiyetYonetim": "Siber Varlık ve Zafiyet Yönetim Sistemi — asset & vulnerability tracking.",
+    "codesentinel": "Enterprise-grade secret & malicious code scanner with GUI.",
+    "network-security-scorer": "Automated network posture analysis & security risk scoring toolkit.",
+    "offline-password-vault": "Local-first encrypted offline credential & secret storage vault.",
+}
+
+REPO_CATEGORY_TAGS = {
+    "SiberVarlikZafiyetYonetim": "VULN-MGMT",
+    "codesentinel": "APPSEC",
+    "network-security-scorer": "NET-SEC",
+    "offline-password-vault": "CRYPTO",
+}
 
 # ASCII / Braille rendering configuration
 # Supported modes: "braille" (2x4 sub-pixel Unicode Braille) | "ascii" (dense ramp)

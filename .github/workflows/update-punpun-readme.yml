@@ -8,6 +8,7 @@ on:
       - main
     paths-ignore:
       - "assets/punpun-readme.svg"
+      - "assets/repos/**"
   workflow_dispatch:
 
 permissions:
@@ -36,22 +37,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Generate animated Punpun SVG dashboard
+      - name: Generate animated Punpun SVG dashboard & repo cards
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m scripts.generate_svg
 
-      - name: Commit and push updated SVG if changed
+      - name: Commit and push updated SVGs if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if git diff --quiet assets/punpun-readme.svg; then
-            echo "No changes in assets/punpun-readme.svg; skipping commit."
+          git add assets/punpun-readme.svg assets/repos README.md
+          if git diff --cached --quiet; then
+            echo "No changes in generated SVGs or README; skipping commit."
             exit 0
           fi
 
-          git add assets/punpun-readme.svg
-          git commit -m "chore(hud): sync punpun telemetry [skip ci]"
+          git commit -m "chore(hud): sync punpun telemetry & repo cards [skip ci]"
           git push
