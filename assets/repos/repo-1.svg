@@ -128,6 +128,6 @@
     <circle cx="25" cy="114.5" r="3.6" fill="#e879f9"/>
     <text x="35" y="118" class="repo-meta" xml:space="preserve">C#</text>
     <text x="142" y="118" class="repo-meta-dim" xml:space="preserve"><tspan fill="#f0abfc">★</tspan> 0  ·  0 forks</text>
-    <text x="454" y="118" text-anchor="end" class="repo-meta-dim" xml:space="preserve">updated 19h ago <tspan class="repo-arrow">↗</tspan></text>
+    <text x="454" y="118" text-anchor="end" class="repo-meta-dim" xml:space="preserve">updated 1d ago <tspan class="repo-arrow">↗</tspan></text>
   </g>
 </svg>
