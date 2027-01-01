@@ -546,5 +546,5 @@
   <!-- Poetic Minimal Footer -->
   <line x1="20" y1="487" x2="940" y2="487" stroke="url(#h-divider-grad)" stroke-width="1"/>
   <text x="24" y="506" class="footer-quote boot-7" xml:space="preserve">☾  &quot;Dear God, dear God, tinkle hoy...&quot;</text>
-  <text x="934" y="506" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: 2027-01-01 14:38 UTC  ·  SRC: GRAPHQL</text>
+  <text x="934" y="506" text-anchor="end" class="footer-sync boot-7" xml:space="preserve">LAST_SYNC: 2027-01-01 23:19 UTC  ·  SRC: GRAPHQL</text>
 </svg>
